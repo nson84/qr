@@ -1,0 +1,11 @@
+---
+description: Căn cột và hiển thị bảng lịch sử giao dịch hoặc đối soát.
+globs: "apps/web/**/*.{tsx,ts,css}"
+alwaysApply: false
+---
+
+# Bảng dữ liệu
+
+- Giữ tiêu đề và giá trị căn cùng hướng theo từng cột. Ưu tiên căn trái cho nội dung đọc theo dòng, căn phải cho số tiền và số token, dùng chữ số cùng độ rộng khi cần so sánh nhanh.
+- Giữ mã đơn, thời điểm, biến động token và trạng thái dễ đối chiếu. Hiển thị dấu cộng hoặc trừ bằng chữ số, kèm nhãn phù hợp.
+- Với màn hình hẹp, ưu tiên danh sách có nhãn hoặc vùng cuộn ngang có thể thao tác. Giữ được thông tin cần để người dùng tra cứu giao dịch.

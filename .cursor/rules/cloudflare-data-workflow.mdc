@@ -1,0 +1,12 @@
+---
+description: Quy tắc D1, R2, migration và giao dịch cho Rust Worker.
+globs: "apps/worker/**"
+alwaysApply: false
+---
+
+# Dữ liệu Cloudflare
+
+- D1 là nguồn chính thức cho tài khoản, quà, đơn và sổ giao dịch. R2 lưu tệp. Worker giữ thông tin xác thực và kiểm tra quyền trước khi cấp quyền truy cập tệp riêng tư.
+- Thêm migration có thứ tự vào `apps/worker/migrations/`. Giữ nguyên migration đã áp dụng. Kiểm tra trên D1 cục bộ hoặc môi trường kiểm thử tách biệt trước khi triển khai production.
+- Dùng số nguyên cho token và số tiền VND. Với thao tác ảnh hưởng số dư, kiểm tra giá, quyền và số dư ở Worker. Ghi biến động và cập nhật trạng thái bằng thao tác nguyên tử có ràng buộc chống trùng.
+- Tách trạng thái nghiệp vụ D1 khỏi tác vụ R2 bên ngoài giao dịch. Xử lý việc tải tệp dở dang, gửi lại thao tác và dọn tệp mồ côi theo trạng thái lưu được.

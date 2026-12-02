@@ -1,0 +1,11 @@
+---
+description: Khoảng cách, nhãn và phản hồi lỗi cho biểu mẫu QR Video.
+globs: "apps/web/**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# Khoảng cách biểu mẫu
+
+- Dùng khoảng cách lặp lại từ token giao diện. Chừa khoảng trống rõ giữa nhóm ảnh, nhạc, lời chúc và tuỳ chọn xuất bản. Điều chỉnh theo màn hình và mật độ nội dung.
+- Đặt nhãn, gợi ý và lỗi gần đúng trường. Dùng nhãn có liên kết với điều khiển và liên kết lỗi bằng `aria-describedby` khi phù hợp.
+- Nhóm các trường liên quan theo hàng ở màn rộng. Chuyển về một cột khi không gian hẹp. Kiểm tra bố cục với nhãn tiếng Việt dài và lỗi nhiều dòng.

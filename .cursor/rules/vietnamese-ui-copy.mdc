@@ -1,0 +1,11 @@
+---
+description: Chữ tiếng Việt cho nút, nhãn, trạng thái và thông báo QR Video.
+globs: "apps/web/**/*.{html,ts,tsx}"
+alwaysApply: false
+---
+
+# Chữ giao diện
+
+- Dùng tiếng Việt đầy đủ cho nhãn, lỗi và thao tác. Ví dụ `Xem trước`, `Xuất bản`, `Đang xác nhận thanh toán`, `Kiểm tra giao dịch`.
+- Giữ tên riêng, tên mẫu Galaxy và thuật ngữ sản phẩm đã thống nhất như QR, MP4 và token.
+- Với giao dịch đang chờ, hiển thị thông tin đã biết và thao tác tra cứu. Xem [skill chữ giao diện](../skills/vietnamese-ui-copy/SKILL.md) khi viết luồng lỗi hoặc thanh toán.

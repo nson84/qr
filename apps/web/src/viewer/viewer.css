@@ -1,0 +1,74 @@
+.viewer {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:1rem;
+  background:radial-gradient(ellipse at 50% 25%,#fcfff5,#d0eadc);
+}
+
+.gift-card {
+  width:min(100%,540px);
+  overflow:hidden;
+  border-radius:28px;
+  background:var(--white);
+  border:3px solid #fff;
+  box-shadow:0 8px 30px #34755d33;
+  text-align:center;
+}
+
+.gift-card .template-art {
+  height:174px;
+}
+
+.gift-copy {
+  padding:1.35rem 1.2rem;
+}
+
+.gift-copy h1 {
+  font-size:clamp(1.35rem,4.8vw,2.2rem);
+  overflow-wrap:anywhere;
+}
+
+.gift-copy .button {
+  margin-top:.8rem;
+}
+
+.gift-copy p {
+  margin-top:.45rem;
+  color:#37645e;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.return-link {
+  display:inline-block;
+  margin-top:1.05rem;
+  color:#236d54;
+  font-size:.9rem;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.gift-reveal {
+  animation:appear .44s ease both;
+}
+
+.gift-reveal img {
+  display:block;
+  margin:.8rem auto;
+  width:min(100%,330px);
+  max-height:50svh;
+  object-fit:contain;
+  border-radius:15px;
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}

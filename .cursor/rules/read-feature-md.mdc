@@ -1,0 +1,10 @@
+---
+description: Đọc và đồng bộ tài liệu khi thay đổi chức năng QR Video.
+alwaysApply: true
+---
+
+# Đồng bộ tài liệu chức năng
+
+1. Xác định module và hành vi cần sửa từ `docs/feature.md`, `docs/requirements.md` và `FEATURE.md` liên quan nếu có.
+2. Khi đổi giao diện, API, dữ liệu hoặc quyền, cập nhật đúng phần tài liệu bị ảnh hưởng. Ví dụ, thêm gia hạn thì cập nhật trạng thái quà, điều kiện gia hạn và tiêu chí kiểm thử.
+3. Phân biệt tài liệu thiết kế với tính năng đã chạy. Ghi kết quả thực tế sau khi kiểm tra và tránh tạo tài liệu trùng nội dung.

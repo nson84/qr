@@ -1,0 +1,146 @@
+.template-art {
+  height:134px;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+
+.art-galaxy {
+  background:radial-gradient(ellipse at 55% 85%,#8773cf,#493c84 75%);
+  color:#f5dbff;
+}
+
+.art-birthday {
+  background:radial-gradient(ellipse at 50% 95%,#ffb689,#ffe4b8 76%);
+  color:#9f582e;
+}
+
+.art-love {
+  background:radial-gradient(ellipse at 50% 95%,#f8a9c0,#ffe0e8 78%);
+  color:#a24a71;
+}
+
+.art-star {
+  position:absolute;
+  font-size:1.35rem;
+}
+
+.star-one {
+  left:22%;
+  top:22%;
+}
+
+.star-two {
+  right:20%;
+  bottom:17%;
+}
+
+.star-three {
+  right:24%;
+  top:15%;
+  font-size:.86rem;
+}
+
+.planet {
+  width:70px;
+  height:70px;
+  position:relative;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 27%,#fbebff,#cbb2f8 38%,#8f72d9 74%);
+  box-shadow:0 0 28px #e4d3ff81;
+}
+
+.planet-ring {
+  position:absolute;
+  inset:23px -24px;
+  border:4px solid #f9ceff;
+  border-radius:50%;
+  border-top-color:#cab2ff78;
+  transform:rotate(-24deg);
+}
+
+.cake {
+  position:relative;
+  width:80px;
+  height:68px;
+  transform:translateY(9px);
+}
+
+.cake-base,.cake-top {
+  position:absolute;
+  display:block;
+  border-radius:12px 12px 9px 9px;
+  box-shadow:inset 0 8px #fff1dc;
+}
+
+.cake-base {
+  background:#e7837e;
+  width:100%;
+  height:32px;
+  bottom:0;
+}
+
+.cake-top {
+  background:#f3a783;
+  width:72%;
+  height:29px;
+  bottom:28px;
+  left:14%;
+}
+
+.candle {
+  position:absolute;
+  left:47%;
+  top:-1px;
+  width:8px;
+  height:20px;
+  background:#65aa91;
+  border-radius:3px;
+}
+
+.candle::before {
+  content:"";
+  position:absolute;
+  width:9px;
+  height:13px;
+  bottom:100%;
+  background:#ffd15f;
+  border-radius:80% 20% 60% 70%;
+  transform:rotate(-15deg);
+  box-shadow:0 0 7px #fff4a5;
+}
+
+.envelope {
+  position:relative;
+  width:96px;
+  height:61px;
+  transform:translateY(11px);
+  border-radius:9px;
+  background:#c45a88;
+  box-shadow:0 6px 15px #8d2b5840;
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  border-radius:9px;
+  background:linear-gradient(145deg,#f8b7cf,#ef87af);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+
+.letter {
+  position:absolute;
+  left:13%;
+  top:-22px;
+  display:grid;
+  place-items:center;
+  width:74%;
+  height:57px;
+  border-radius:7px;
+  background:#fff6f3;
+  color:#de719a;
+  font-size:1.75rem;
+  transform:rotate(-7deg);
+}

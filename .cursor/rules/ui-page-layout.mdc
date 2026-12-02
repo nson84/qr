@@ -1,0 +1,12 @@
+---
+description: Bố cục thích ứng theo trang cho danh mục mẫu, trình chỉnh sửa và trang xem quà.
+globs: "apps/web/**/*.{html,tsx,ts,css}"
+alwaysApply: false
+---
+
+# Bố cục trang
+
+- Dùng token giao diện cho màu, khoảng cách và kiểu chữ. Giữ bố cục và nút nhất quán giữa các màn có cùng chức năng.
+- Danh mục dùng lưới thích ứng. Trình chỉnh sửa đặt cảnh xem trước và điều khiển theo thứ tự thao tác trên điện thoại, có thể dùng hai vùng ở màn rộng.
+- Trang người nhận ưu tiên nội dung quà và một thao tác chính. Dùng điểm vào riêng cho trình xem và chỉ nạp hiệu ứng của mẫu đang mở.
+- Chừa chỗ cho trạng thái tải, rỗng, lỗi và hết hạn. Bảo đảm có thể thao tác bằng bàn phím với các điều khiển HTML và cung cấp hiển thị dự phòng khi cảnh 3D không khởi tạo.
