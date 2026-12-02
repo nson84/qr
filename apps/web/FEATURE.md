@@ -1,6 +1,6 @@
 # Quà Nhỏ Studio
 
-Studio dùng giao diện xanh mint và họa tiết dấu chân theo ảnh tham chiếu. Trang chủ có thao tác nhanh, tìm theo tên mẫu, bộ lọc dịp, danh sách yêu thích và bản nháp. Tùy chọn chuyển động áp dụng cho studio và bản xem trước trên cùng trình duyệt.
+Studio dùng giao diện xanh mint với các nút màu kẹo bóng. Trang chủ có thao tác nhanh, tìm theo tên mẫu, bộ lọc dịp, danh sách yêu thích và bản nháp. Tùy chọn chuyển động áp dụng cho studio và bản xem trước trên cùng trình duyệt.
 
 Chọn mẫu Galaxy, sinh nhật hoặc thư gửi người thương để nhập tên, lời chúc và ảnh. Nút **Lưu và xem trước** ghi một bản nháp cho mẫu hiện tại vào IndexedDB và mở `viewer.html`. Nút **Mở quà** hiện lời chúc cùng ảnh đã chọn. Dữ liệu thuộc trình duyệt hiện tại.
 

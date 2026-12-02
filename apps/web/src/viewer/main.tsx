@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
-import { Paw } from '../shared/Paw';
 import { readDraft, type Draft } from '../shared/drafts';
 import { readPreference } from '../shared/preferences';
 import { templates } from '../templates/catalog';
@@ -43,7 +42,7 @@ function Viewer() {
           {status === 'loading' && <h1 role="status">Đang mở bản xem trước…</h1>}
           {status === 'missing' && <><h1>Chưa có bản xem trước</h1><p>Hãy chọn mẫu và lưu bản nháp trong studio.</p></>}
           {status === 'error' && <h1>Chưa đọc được bản nháp</h1>}
-          {status === 'ready' && !opened && <><h1>{draft?.recipient ? `Gửi ${draft.recipient}` : 'Một món quà dành cho bạn'}</h1><button type="button" className="button primary" onClick={() => setOpened(true)}><Paw /> Mở quà</button></>}
+          {status === 'ready' && !opened && <><h1>{draft?.recipient ? `Gửi ${draft.recipient}` : 'Một món quà dành cho bạn'}</h1><button type="button" className="button primary" onClick={() => setOpened(true)}>Mở quà</button></>}
           {status === 'ready' && opened && <div className="gift-reveal" aria-live="polite"><h1>{draft?.recipient || 'Gửi bạn'}</h1>{photo && <img src={photo} alt="Ảnh kỷ niệm" />}<p>{draft?.message.trim() || 'Chúc bạn có một ngày thật vui!'}</p></div>}
           <a className="return-link" href="/">Về studio</a>
         </div>
