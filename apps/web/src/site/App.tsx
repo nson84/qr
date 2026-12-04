@@ -26,6 +26,7 @@ export function App() {
   const [fullScreen, setFullScreen] = useState(false);
   const [fullScreenError, setFullScreenError] = useState(false);
   const [editing, setEditing] = useState<Template>();
+  const [templateMenuOpen, setTemplateMenuOpen] = useState(false);
   const [section, setSection] = useState<Gallery | 'home' | 'settings'>('home');
   const gallery = section === 'home' || section === 'settings' ? 'all' : section;
   const [filter, setFilter] = useState('');
@@ -161,12 +162,26 @@ export function App() {
 
       <aside id="studio-sidebar" className="sidebar polished-glass" aria-label="Điều hướng studio">
         <nav>
-          <a href="#trang-chu" onClick={goHome} className="nav-item" aria-current={section === 'home' ? 'location' : undefined}><House size={20} /> <span>Trang chủ</span></a>
-          <button className="nav-item" type="button" aria-current={section === 'drafts' ? 'location' : undefined} onClick={() => openGallery('drafts')}><Folder size={20} /><span>Bản nháp</span>{drafts.length > 0 && <small className="draft-count">{drafts.length}</small>}</button>
-          <button className="nav-item" type="button" aria-current={section === 'all' ? 'location' : undefined} onClick={() => openGallery('all')}><Image size={20} /><span>Thư viện</span></button>
-          <button className="nav-item" type="button" aria-current={section === 'favorites' ? 'location' : undefined} onClick={() => openGallery('favorites')}><Heart size={20} /><span>Yêu thích</span></button>
-          <a className="nav-item" href="#tuy-chon" onClick={openSettings} aria-current={section === 'settings' ? 'location' : undefined}><Settings size={20} /><span>Tùy chọn</span></a>
-          <a className="nav-item" href="/showcase"><Layers3 size={20} /><span>Bộ giao diện</span></a>
+          <a href="#trang-chu" onClick={goHome} className="nav-item" aria-current={!editing && section === 'home' ? 'location' : undefined}><House size={20} /> <span>Trang chủ</span></a>
+          <button className="nav-item" type="button" aria-current={!editing && section === 'all' ? 'location' : undefined} onClick={() => openGallery('all')}><Image size={20} /><span>Thư viện</span></button>
+          <button className="nav-item" type="button" aria-current={!editing && section === 'drafts' ? 'location' : undefined} onClick={() => openGallery('drafts')}><Folder size={20} /><span>Bản nháp</span>{drafts.length > 0 && <small className="draft-count">{drafts.length}</small>}</button>
+          <button className="nav-item" type="button" aria-current={!editing && section === 'favorites' ? 'location' : undefined} onClick={() => openGallery('favorites')}><Heart size={20} /><span>Yêu thích</span></button>
+          <a className="nav-item" href="#tuy-chon" onClick={openSettings} aria-current={!editing && section === 'settings' ? 'location' : undefined}><Settings size={20} /><span>Tùy chọn</span></a>
+          <button className="nav-item template-menu-toggle" type="button"
+            aria-expanded={templateMenuOpen} aria-controls="sidebar-templates"
+            onClick={() => setTemplateMenuOpen(!templateMenuOpen)}>
+            <Layers3 size={20} /><span>Bộ giao diện</span><ChevronDown size={16} className="template-menu-chevron" />
+          </button>
+        </nav>
+        <nav id="sidebar-templates" className="sidebar-templates" aria-label="Mẫu quà" hidden={!templateMenuOpen}>
+          {templates.map((template) => (
+            <button className="nav-item" key={template.id} type="button"
+              aria-current={editing?.id === template.id ? 'location' : undefined}
+              onClick={() => editTemplate(template)}>
+              {template.name}
+            </button>
+          ))}
+          <a className="nav-item" href="/showcase">Xem bộ điều khiển kính</a>
         </nav>
       </aside>
 

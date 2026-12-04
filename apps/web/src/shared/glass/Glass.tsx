@@ -42,16 +42,16 @@ export function OpticalScene() {
       <defs>
         <linearGradient id={id + '-face'} x1="14%" y1="3%" x2="86%" y2="98%">
           <stop stopColor="#fcfdfb" stopOpacity=".9" />
-          <stop offset=".29" stopColor="#f7f6f0" stopOpacity=".13" />
-          <stop offset=".55" stopColor="#9fc8da" stopOpacity=".1" />
-          <stop offset=".8" stopColor="#789eaf" stopOpacity=".34" />
+          <stop offset=".29" stopColor="#f7f6f0" stopOpacity=".04" />
+          <stop offset=".55" stopColor="#9fc8da" stopOpacity=".06" />
+          <stop offset=".8" stopColor="#789eaf" stopOpacity=".24" />
           <stop offset="1" stopColor="#e9d4ac" stopOpacity=".54" />
         </linearGradient>
         <linearGradient id={id + '-rim'} x1="5%" y1="2%" x2="90%" y2="94%">
           <stop stopColor="#fff" />
-          <stop offset=".27" stopColor="#86aab8" stopOpacity=".38" />
+          <stop offset=".27" stopColor="#4c7488" stopOpacity=".62" />
           <stop offset=".43" stopColor="#fff" stopOpacity=".88" />
-          <stop offset=".78" stopColor="#789eaf" stopOpacity=".49" />
+          <stop offset=".78" stopColor="#456f84" stopOpacity=".65" />
           <stop offset="1" stopColor="#f7fcff" stopOpacity=".4" />
         </linearGradient>
       </defs>
@@ -78,15 +78,18 @@ export function CrystalGift() {
       <defs>
         <linearGradient id={id + '-body'} x1="18%" x2="87%" y2="100%">
           <stop stopColor="#fff" stopOpacity=".95" />
-          <stop offset=".4" stopColor="#d8f3f8" stopOpacity=".39" />
-          <stop offset=".73" stopColor="#8fcbdc" stopOpacity=".59" />
-          <stop offset="1" stopColor="#f0ffff" stopOpacity=".85" />
+          <stop offset=".27" stopColor="#e8faff" stopOpacity=".19" />
+          <stop offset=".46" stopColor="#c4e9f2" stopOpacity=".09" />
+          <stop offset=".49" stopColor="#365e75" stopOpacity=".36" />
+          <stop offset=".53" stopColor="#ecfdff" stopOpacity=".56" />
+          <stop offset=".73" stopColor="#8fcbdc" stopOpacity=".26" />
+          <stop offset="1" stopColor="#f0ffff" stopOpacity=".76" />
         </linearGradient>
         <linearGradient id={id + '-rim'} x1="9%" y1="10%" x2="88%" y2="94%">
           <stop stopColor="#fff" />
           <stop offset=".24" stopColor="#adccd9" />
           <stop offset=".39" stopColor="#f9ffff" />
-          <stop offset=".66" stopColor="#4c849c" />
+          <stop offset=".66" stopColor="#31566e" />
           <stop offset=".83" stopColor="#cff5fa" />
           <stop offset="1" stopColor="#f8ffff" />
         </linearGradient>
@@ -101,6 +104,7 @@ export function CrystalGift() {
         <path d={profile} transform="translate(13 5)" fill={paint('body')} stroke={paint('rim')} strokeWidth="6" />
         <path d={profile} transform="translate(6 3)" fill={paint('body')} stroke={paint('rim')} strokeWidth="5" />
         <path d={profile} fill={paint('body')} stroke={paint('rim')} strokeWidth="4" />
+        <path d="M62 83C90 58 152 50 185 70M65 92C99 67 153 58 187 77" fill="none" stroke="#fff" strokeOpacity=".62" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M69 60C77 40 135 28 162 39M73 132C90 153 145 156 171 132"
           fill="none" stroke="#fff" strokeOpacity=".88" strokeWidth="2.5" strokeLinecap="round" />
         <path d="M92 62h18v18H92zM135 62h18v18h-18zM92 105h18v18H92zM122 63v21h-7m9 11h15v-7m14 12h-10v22m-20-9v10h7m21 2h3M111 91H98"
@@ -108,6 +112,7 @@ export function CrystalGift() {
       </g>
       <path d="M207 105C224 94 250 103 259 121C270 143 254 167 235 170C218 174 194 163 191 145C186 129 192 114 207 105Z"
         fill={paint('body')} stroke={paint('rim')} strokeWidth="5" />
+      <path d="M194 135C208 118 241 116 258 130" fill="none" stroke="#fff" strokeOpacity=".64" strokeWidth="1.5" />
       <path d="M198 125C204 107 230 102 245 113" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
       <path d="M209 133h31v9h-31zM212 142v13h25v-13m-12-9v22m0-22c-13 0-12-14-5-9 3 1 5 9 5 9s4-9 8-10c8-2 5 10-8 10Z"
         fill="none" stroke="#28667d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />

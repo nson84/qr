@@ -61,12 +61,18 @@
 .header-popover a { text-decoration:underline; }
 
 .sidebar {
-  align-self:start;
-  margin:24px 0 0 16px;
+  min-height:0;
+  overflow:auto;
+  scrollbar-width:thin;
+  margin:24px 0 16px 16px;
   padding:8px;
   border-radius:18px;
 }
-.sidebar nav { display:grid; gap:4px; }
+.sidebar nav:not([hidden]) { display:grid; gap:4px; }
+.sidebar-templates { margin-top:8px; padding:8px 0 0 8px; border-top:1px solid var(--line); }
+.sidebar-templates .nav-item { white-space:normal; overflow-wrap:anywhere; font-size:.875rem; }
+.template-menu-chevron { margin-inline-start:auto; flex:none; }
+.template-menu-toggle[aria-expanded="true"] .template-menu-chevron { transform:rotate(180deg); }
 .nav-item {
   display:flex;
   align-items:center;
@@ -129,12 +135,12 @@
   gap:24px;
   min-height:222px;
   padding:clamp(20px,3vw,40px);
-  --glass-opacity:35%;
-  --glass-blur:3px;
+  --glass-opacity:18%;
+  --glass-blur:1px;
   --glass-scene:linear-gradient(135deg,#fff 5%,#8eb9cc 36%,#f2fcff 52%,#58849a 80%,#eefcff);
   background:
-    linear-gradient(117deg,#fcfdfbda 9%,#f7f6f05c 52%,#c7e4ef31 72%,#789eaf33),
-    linear-gradient(0deg,#7195aa24,transparent 37%);
+    linear-gradient(117deg,#fcfdfbb5 9%,#f7f6f028 52%,#c7e4ef12 72%,#789eaf20),
+    linear-gradient(0deg,#7195aa10,transparent 37%);
 }
 .hero-copy h1 { font-size:clamp(1.75rem,3.4vw,2.5rem); line-height:1.12; letter-spacing:-.035em; text-wrap:balance; }
 .hero-copy p { color:var(--muted); margin:8px 0 16px; }
@@ -177,6 +183,7 @@
 .studio-settings { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); }
 .motion-option { display:flex; width:max-content; max-width:100%; gap:8px; align-items:center; margin-top:8px; cursor:pointer; min-height:44px; }
 
+.gift-editor { max-width:1120px; margin-inline:auto; }
 .gift-editor h1 { font-size:clamp(1.65rem,3vw,2.15rem); margin:12px 0 16px; letter-spacing:-.03em; }
 .editor-layout {
   display:grid;
@@ -218,7 +225,9 @@
   .studio { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr); --content-gutter:16px; --content-top:16px; }
   .sidebar { min-width:0; margin:8px 12px 0; }
   .sidebar-resizer { display:none; }
-  .sidebar nav { display:flex; overflow:auto; }
+  .sidebar nav:not([hidden]) { display:flex; overflow-x:auto; }
+  .sidebar-templates { padding-inline-start:0; }
+  .sidebar-templates .nav-item { flex:none; white-space:nowrap; }
   .nav-item { width:auto; }
   .header-actions .round,.header-actions .profile { --icon-size:36px; width:36px; min-height:36px; padding:0; }
   .profile > svg { display:none; }
