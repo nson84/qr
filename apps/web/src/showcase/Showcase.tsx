@@ -4,15 +4,15 @@ import { Glass, trackGlass } from '../shared/glass/Glass';
 import './showcase.css';
 
 const controls = [
-  ['opacity', 'Độ đục', 15, 95, 58, '--glass-opacity', '%'],
-  ['blur', 'Độ mờ', 0, 20, 8, '--glass-blur', 'px'],
+  ['opacity', 'Độ đục', 15, 95, 46, '--glass-opacity', '%'],
+  ['blur', 'Độ mờ', 0, 20, 12, '--glass-blur', 'px'],
   ['refraction', 'Khúc xạ', 0, 12, 5, null, ''],
   ['depth', 'Độ dày', 2, 5, 3, '--glass-depth', 'px'],
-  ['glow', 'Ánh sáng viền', 0, 100, 65, '--glass-glow', '%'],
-  ['shadow', 'Bóng đổ', 0, 40, 19, '--glass-shadow', '%'],
-  ['dispersion', 'Tán sắc', 0, 65, 26, '--glass-dispersion', '%'],
+  ['glow', 'Ánh sáng viền', 0, 100, 82, '--glass-glow', '%'],
+  ['shadow', 'Bóng đổ', 0, 40, 15, '--glass-shadow', '%'],
+  ['dispersion', 'Tán sắc', 0, 65, 12, '--glass-dispersion', '%'],
   ['speed', 'Thời lượng chuyển động', .5, 2, 1, '--glass-speed', ''],
-  ['radius', 'Bo góc', 8, 28, 18, '--glass-radius', 'px'],
+  ['radius', 'Bo góc', 8, 28, 20, '--glass-radius', 'px'],
 ] as const;
 const samples = [
   { name:'Thiệp Galaxy', type:'Kỷ niệm', status:'Bản nháp' },
@@ -23,6 +23,7 @@ const samples = [
 const crystals = [
   ['clear', 'Pure Crystal'], ['blue', 'Glacier Blue'], ['jade', 'Jade Crystal'],
   ['amethyst', 'Amethyst'], ['rose', 'Rose Quartz'], ['champagne', 'Champagne'], ['smoky', 'Smoky Crystal'],
+  ['petrol', 'Petrol Crystal'], ['pearl', 'Warm Pearl'],
 ];
 const tabs = ['Tổng quan', 'Bản nháp', 'Yêu thích'];
 
@@ -32,7 +33,7 @@ export default function Showcase() {
   );
   const [scene, setScene] = useState('light');
   const [crystal, setCrystal] = useState('blue');
-  const [background, setBackground] = useState('#f5f8f9');
+  const [background, setBackground] = useState('#e3f0f3');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [favorite, setFavorite] = useState(false);
