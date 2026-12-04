@@ -8,23 +8,29 @@
 }
 
 .art-galaxy {
-  background:radial-gradient(ellipse at 55% 85%,#8773cf,#493c84 75%);
-  color:#f5dbff;
+  background:
+    radial-gradient(circle at 12% 26%,#dceaffb0 0 1px,transparent 2px),
+    radial-gradient(circle at 81% 31%,#fbf4dbcc 0 1px,transparent 2px),
+    radial-gradient(circle at 68% 78%,#bfe1ffc9 0 1px,transparent 2px),
+    radial-gradient(ellipse at 65% 82%,#5278a1,transparent 56%),
+    linear-gradient(145deg,#172b49 0%,#34456d 53%,#6c7097 100%);
+  color:#e9e8f4;
 }
 
 .art-birthday {
-  background:radial-gradient(ellipse at 50% 95%,#ffb689,#ffe4b8 76%);
-  color:#9f582e;
+  background:radial-gradient(ellipse at 50% 90%,#c59063,transparent 64%),linear-gradient(146deg,#f9ead0,#e9c6a2 55%,#bc8c68);
+  color:#815032;
 }
 
 .art-love {
-  background:radial-gradient(ellipse at 50% 95%,#f8a9c0,#ffe0e8 78%);
-  color:#a24a71;
+  background:radial-gradient(ellipse at 47% 72%,#bf818b,transparent 58%),linear-gradient(145deg,#eed9d5,#d6a9aa 54%,#a36776);
+  color:#823b53;
 }
 
 .art-star {
   position:absolute;
-  font-size:1.35rem;
+  font-size:1rem;
+  opacity:.75;
 }
 
 .star-one {
@@ -44,20 +50,24 @@
 }
 
 .planet {
-  width:70px;
-  height:70px;
+  width:82px;
+  height:82px;
   position:relative;
   border-radius:50%;
-  background:radial-gradient(circle at 35% 27%,#fbebff,#cbb2f8 38%,#8f72d9 74%);
-  box-shadow:0 0 28px #e4d3ff81;
+  background:
+    radial-gradient(ellipse at 27% 18%,#f7fbffdd,transparent 32%),
+    repeating-linear-gradient(156deg,#e3ddf429 0 8px,#5a6eaf33 12px 21px,transparent 23px 30px),
+    radial-gradient(circle at 32% 28%,#e9dafa,#7f94ca 47%,#354369 78%,#1c2947 100%);
+  box-shadow:inset -9px -9px 17px #15213b99,inset 1px 1px 2px #e2eaffaa,0 9px 26px #12263d85;
 }
 
 .planet-ring {
   position:absolute;
-  inset:23px -24px;
-  border:4px solid #f9ceff;
+  inset:28px -30px;
+  border:3px solid #eee3d6;
   border-radius:50%;
-  border-top-color:#cab2ff78;
+  border-top-color:#a1a7cc88;
+  box-shadow:0 1px 4px #c6e1fd55;
   transform:rotate(-24deg);
 }
 
@@ -72,18 +82,18 @@
   position:absolute;
   display:block;
   border-radius:12px 12px 9px 9px;
-  box-shadow:inset 0 8px #fff1dc;
+  box-shadow:inset 0 6px #fff1dc,inset -8px -4px 13px #7c49372e,0 5px 9px #754d3c26;
 }
 
 .cake-base {
-  background:#e7837e;
+  background:linear-gradient(115deg,#f4d8bc,#d89977 65%,#ac7057);
   width:100%;
   height:32px;
   bottom:0;
 }
 
 .cake-top {
-  background:#f3a783;
+  background:linear-gradient(120deg,#fff0d9,#dbad88 73%);
   width:72%;
   height:29px;
   bottom:28px;
@@ -96,7 +106,7 @@
   top:-1px;
   width:8px;
   height:20px;
-  background:#65aa91;
+  background:linear-gradient(90deg,#6f8781,#acc5aa,#60786d);
   border-radius:3px;
 }
 
@@ -118,15 +128,15 @@
   height:61px;
   transform:translateY(11px);
   border-radius:9px;
-  background:#c45a88;
-  box-shadow:0 6px 15px #8d2b5840;
+  background:linear-gradient(140deg,#cc8794,#a65a72);
+  box-shadow:0 10px 20px #6f394e59,inset 0 1px 1px #fff8;
 }
 
 .envelope-front {
   position:absolute;
   inset:0;
   border-radius:9px;
-  background:linear-gradient(145deg,#f8b7cf,#ef87af);
+  background:linear-gradient(145deg,#edc5c4,#c17e92);
   clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
 }
 
@@ -139,8 +149,9 @@
   width:74%;
   height:57px;
   border-radius:7px;
-  background:#fff6f3;
-  color:#de719a;
+  background:linear-gradient(145deg,#fffaf1,#f0e2d6);
+  color:#a64c65;
+  box-shadow:1px 3px 7px #6f394e29;
   font-size:1.75rem;
   transform:rotate(-7deg);
 }
