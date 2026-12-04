@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, Bell, Check, Command, Heart, LoaderCircle, Plus, Search } from 'lucide-react';
-import { Glass, trackGlass } from '../shared/glass/Glass';
+import { Glass, OpticalScene, trackGlass } from '../shared/glass/Glass';
 import './showcase.css';
 
 const controls = [
   ['opacity', 'Độ đục', 15, 95, 46, '--glass-opacity', '%'],
-  ['blur', 'Độ mờ', 0, 20, 12, '--glass-blur', 'px'],
-  ['refraction', 'Khúc xạ', 0, 12, 5, null, ''],
+  ['blur', 'Độ mờ', 0, 20, 6, '--glass-blur', 'px'],
+  ['edgeShift', 'Lệch phản xạ mép', 0, 12, 5, null, ''],
   ['depth', 'Độ dày', 2, 5, 3, '--glass-depth', 'px'],
   ['glow', 'Ánh sáng viền', 0, 100, 82, '--glass-glow', '%'],
   ['shadow', 'Bóng đổ', 0, 40, 15, '--glass-shadow', '%'],
@@ -21,7 +21,7 @@ const samples = [
   { name:'Một ngày đáng nhớ', type:'Kỷ niệm', status:'Đã xem' },
 ];
 const crystals = [
-  ['clear', 'Pure Crystal'], ['blue', 'Glacier Blue'], ['jade', 'Jade Crystal'],
+  ['clear', 'Pure Crystal'], ['frosted', 'Kính mờ'], ['blue', 'Glacier Blue'], ['aqua', 'Aqua Crystal'], ['jade', 'Jade Crystal'],
   ['amethyst', 'Amethyst'], ['rose', 'Rose Quartz'], ['champagne', 'Champagne'], ['smoky', 'Smoky Crystal'],
   ['petrol', 'Petrol Crystal'], ['pearl', 'Warm Pearl'],
 ];
@@ -31,9 +31,9 @@ export default function Showcase() {
   const [values, setValues] = useState<Record<string, number>>(() =>
     Object.fromEntries(controls.map(([key, , , , initial]) => [key, initial])),
   );
-  const [scene, setScene] = useState('light');
+  const [scene, setScene] = useState('optical');
   const [crystal, setCrystal] = useState('blue');
-  const [background, setBackground] = useState('#e3f0f3');
+  const [background, setBackground] = useState('#f7f6f0');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [favorite, setFavorite] = useState(false);
@@ -70,20 +70,21 @@ export default function Showcase() {
 
   return (
     <main className="glass-page showcase" data-theme={scene} style={style} onPointerMove={trackGlass}>
+      {scene === 'optical' && <OpticalScene />}
       <nav className="kit-nav" aria-label="Điều hướng showcase">
         <a className="button ghost" href="/"><ArrowLeft size={17} /> Studio</a>
         <a className="button secondary" href="/login-demo">Đăng nhập mẫu</a>
       </nav>
-      <Glass className="kit-hero" optical refraction={values.refraction}>
+      <Glass className="kit-hero" optical edgeShift={values.edgeShift}>
         <h1>Liquid Glass UI Kit</h1>
-        <p>Thử ánh sáng, độ dày và khúc xạ trên các thành phần tương tác.</p>
+        <p>Thử ánh sáng, độ dày và phản xạ mép trên các thành phần tương tác.</p>
         <a href="#vat-lieu" className="button primary">Tùy chỉnh vật liệu</a>
       </Glass>
       <div className="kit-layout">
-        <Glass className="kit-settings" optical refraction={values.refraction}>
+        <Glass className="kit-settings" optical edgeShift={values.edgeShift}>
           <h2 id="vat-lieu">Vật liệu và giao diện</h2>
           <label className="kit-range">Nền kiểm thử<select value={scene} onChange={(event) => setScene(event.target.value)}>
-            <option value="light">Sáng</option><option value="dark">Tối</option><option value="grid">Có chi tiết</option>
+            <option value="light">Trắng sữa</option><option value="ice">Xanh băng</option><option value="optical">Môi trường quang học</option><option value="dark">Tối</option><option value="grid">Có chi tiết</option>
           </select></label>
           <label className="kit-range">Màu kính<select value={crystal} onChange={(event) => setCrystal(event.target.value)}>
             {crystals.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -102,7 +103,7 @@ export default function Showcase() {
             <h2>Nút</h2>
             <div className="kit-row">
               <button className="button" data-crystal={crystal} onClick={() => setNotice('Đã chọn kính màu.')}>Kính màu</button>
-              <button className="button secondary" onClick={() => setNotice('Đã chọn thao tác phụ.')}>Kính trong</button>
+              <button className="button secondary" data-crystal="clear" onClick={() => setNotice('Đã chọn thao tác phụ.')}>Kính trong</button>
               <button className="button outline" onClick={() => modal.current?.showModal()}>Xem chi tiết</button>
               <button className="button ghost" onClick={() => setNotice('Đã chọn nút trong suốt.')}>Trong suốt</button>
               <button className="icon-button favorite" aria-label="Yêu thích" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}><Heart size={19} fill={favorite ? 'currentColor' : 'none'} /></button>
@@ -149,7 +150,7 @@ export default function Showcase() {
           <Glass>
             <h2>Thẻ và bảng điều khiển</h2>
             <div className="kit-cards">
-              <Glass className="glass-tilt" optical refraction={values.refraction}><h3>Thiệp Galaxy</h3><p>Mẫu quà kỷ niệm</p><a className="button secondary" href="/">Dùng mẫu</a></Glass>
+              <Glass className="glass-tilt" optical edgeShift={values.edgeShift}><h3>Thiệp Galaxy</h3><p>Mẫu quà kỷ niệm</p><a className="button secondary" href="/">Dùng mẫu</a></Glass>
               <Glass className="glass-tilt"><h3><span className="kit-avatar" aria-hidden="true">QN</span> Quà Nhỏ</h3><p>Hồ sơ mẫu</p></Glass>
               <Glass><h3>{samples.length} dự án</h3><p>{samples.filter((item) => item.status === 'Bản nháp').length} bản nháp</p></Glass>
             </div>

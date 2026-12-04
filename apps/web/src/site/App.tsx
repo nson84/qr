@@ -1,6 +1,6 @@
-import { Glass, trackGlass } from '../shared/glass/Glass';
+import { CrystalGift, Glass, OpticalScene, trackGlass } from '../shared/glass/Glass';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
-import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Folder, Heart, House, Image, Plus, Search, Settings, Layers3, QrCode, Maximize, Minimize } from 'lucide-react';
+import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Folder, Heart, House, Image, Plus, Search, Settings, Layers3, Maximize, Minimize } from 'lucide-react';
 import { GiftEditor } from '../editor/GiftEditor';
 import { readDraft, type Draft } from '../shared/drafts';
 import { readPreference, writePreference } from '../shared/preferences';
@@ -133,12 +133,13 @@ export function App() {
 
   return (
     <div ref={studio} className="studio" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties} data-motion={motion} onPointerMove={trackGlass}>
-      <header className="topbar" id="trang-chu">
+      <OpticalScene />
+      <header className="topbar polished-glass" id="trang-chu">
         <a className="brand" href="#trang-chu" onClick={goHome} aria-label="Quà Nhỏ Studio, trang chủ">
           <span className="brand-mark"><Gift size={30} /></span><span><strong>Quà Nhỏ Studio</strong></span>
         </a>
         <div className="header-actions">
-          <button className="button primary create-button" type="button" onClick={() => editTemplate(templates[0])}><Plus size={19} /><span>Tạo quà</span></button>
+          <button className="button primary create-button" data-crystal="blue" type="button" onClick={() => editTemplate(templates[0])}><Plus size={19} /><span>Tạo quà</span></button>
           <button className="icon-button round" type="button" aria-label="Thông báo" aria-expanded={menu === 'notices'} onClick={() => setMenu(menu === 'notices' ? null : 'notices')}><Bell size={21} /></button>
           <button className="icon-button round" type="button" aria-label="Hướng dẫn" aria-expanded={menu === 'help'} onClick={() => setMenu(menu === 'help' ? null : 'help')}><CircleHelp size={21} /></button>
           <button className="button profile" type="button" aria-label="Tùy chọn studio" aria-expanded={menu === 'profile'} onClick={() => setMenu(menu === 'profile' ? null : 'profile')}><span><UserRound size={21} /></span><ChevronDown size={18} /></button>
@@ -158,7 +159,7 @@ export function App() {
         </div>
       </header>
 
-      <aside id="studio-sidebar" className="sidebar" aria-label="Điều hướng studio">
+      <aside id="studio-sidebar" className="sidebar polished-glass" aria-label="Điều hướng studio">
         <nav>
           <a href="#trang-chu" onClick={goHome} className="nav-item" aria-current={section === 'home' ? 'location' : undefined}><House size={20} /> <span>Trang chủ</span></a>
           <button className="nav-item" type="button" aria-current={section === 'drafts' ? 'location' : undefined} onClick={() => openGallery('drafts')}><Folder size={20} /><span>Bản nháp</span>{drafts.length > 0 && <small className="draft-count">{drafts.length}</small>}</button>
@@ -181,16 +182,13 @@ export function App() {
           <GiftEditor key={editing.id} template={editing} close={closeEditor} />
         ) : (
           <>
-            <Glass className="studio-hero" optical refraction={5}>
+            <Glass className="studio-hero" optical edgeShift={5}>
               <div className="hero-copy">
                 <h1>Tạo quà số từ mẫu</h1>
                 <p>Thêm ảnh và lời chúc, rồi lưu để xem trước món quà.</p>
                 <button className="button primary" type="button" onClick={() => openGallery('all')}>Chọn mẫu quà <ArrowDown size={18} /></button>
               </div>
-              <div className="studio-sculpture" aria-hidden="true">
-                <span className="sculpture-code"><QrCode size={96} strokeWidth={1.25} /></span>
-                <span className="sculpture-gift"><Gift size={42} strokeWidth={1.4} /></span>
-              </div>
+              <CrystalGift />
             </Glass>
             <section id="thu-vien" className="library" aria-labelledby="library-title">
               <div className="library-heading"><div><h2 id="library-title" tabIndex={-1}>{galleryTitles[gallery]}</h2>{filter.trim() && <p>Kết quả cho “{filter.trim()}”</p>}</div>{(gallery !== 'all' || filter) && <button className="text-button" type="button" onClick={() => openGallery('all')}>Xem tất cả</button>}</div>

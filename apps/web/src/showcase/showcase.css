@@ -2,10 +2,13 @@
   --scene-base:#e3f0f3;
   --glass-scene:linear-gradient(125deg,#fff,var(--scene-base),#7da9bb,#e7ffff);
   min-height:100svh;
-  background:radial-gradient(ellipse at 85% 0%,#a7d1e2,transparent 52%),radial-gradient(ellipse at 5% 10%,#fffdf3,transparent 48%),linear-gradient(145deg,var(--scene-base),#cfe5ee 60%,#f2e0cb);
+  background:var(--scene-base);
   color:var(--ink);
   transition:background-color calc(380ms * var(--glass-speed));
 }
+.glass-page[data-theme="ice"] { background:linear-gradient(145deg,var(--scene-base),#c7e4ef 63%); }
+.glass-page[data-theme="optical"] { position:relative; isolation:isolate; background:var(--studio-scene); }
+.glass-page[data-theme="optical"] .optical-scene { position:fixed; }
 .glass-page[data-theme="dark"] {
   background:radial-gradient(ellipse at 16% 8%,#3d5262,transparent 60%),var(--charcoal);
 }
@@ -45,7 +48,7 @@
 .kit-tabs button { border:0; padding:.48rem .2rem; border-radius:inherit; background:none; color:inherit; }
 .kit-collections details,.kit-collections p + .kit-row { margin-top:.7rem; }
 .kit-dock { margin-top:.5rem; }
-.kit-popover { margin:0 !important; }
+.kit-collections .kit-popover { margin:0; }
 .kit-tooltip { white-space:normal; flex-wrap:wrap; }
 .kit-tooltip span { display:none; }
 .kit-tooltip:is(:hover,:focus-visible) span { display:inline; }

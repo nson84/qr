@@ -1,31 +1,29 @@
 :root {
   font-family:"Nunito Sans","Segoe UI",sans-serif;
-  color:#192f3b;
+  color:#182630;
   background:#dcebf0;
   font-synthesis:none;
   line-height:1.45;
-  --ink:#192f3b;
-  --muted:#4f626d;
+  --ink:#182630;
+  --muted:#516572;
   --text-muted:#60737d;
-  --surface:#fffdf8;
-  --background:#e3f0f3;
-  --background-secondary:#cee2e9;
+  --surface:#fcfdfb;
+  --background:#dce5e9;
+  --background-secondary:#c7e4ef;
   --line:#769aa63b;
   --line-control:#7896a2;
   --focus:#155e75;
   --accent:#164e63;
   --accent-strong:#103e51;
   --accent-soft:#c4e5eb;
-  --scene-cool:#badbe8;
-  --scene-milk:#faf8f0;
-  --scene-warm:#f1e2d1;
+  --scene-cool:#c7e4ef;
+  --scene-milk:#f7f6f0;
+  --scene-warm:#e9d4ac;
   --glass:linear-gradient(145deg,#fffdf5c4,#e4f3f6a8);
   --shadow:0 1px 3px #183c4a12,0 12px 30px #244b5b17;
   --studio-scene:
-    radial-gradient(ellipse at 85% 3%,#a7d1e2 0%,transparent 52%),
-    radial-gradient(ellipse at 7% 0%,#fffdf3 0%,transparent 48%),
-    radial-gradient(ellipse at 95% 100%,#f2e0cb 0%,transparent 47%),
-    linear-gradient(128deg,#eaf3f5 0%,#cfe5ee 56%,#e9f0eb 100%);
+    linear-gradient(151deg,#fcfdfb 1%,#f7f6f0 22%,transparent 58%),
+    linear-gradient(26deg,#dce5e9 18%,#e1edf0 42%,#b5d5e1 68%,#dce5e9 91%);
 }
 
 *,*::before,*::after {

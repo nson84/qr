@@ -41,7 +41,7 @@ export default function LoginDemo() {
     <main className="login-demo" onPointerMove={trackGlass}>
       <div className="login-scene" aria-hidden="true"><i /><i /><i /></div>
       <nav aria-label="Điều hướng trang mẫu"><a className="button ghost" href="/showcase"><ArrowLeft size={17} /> Showcase</a></nav>
-      <Glass className="login-panel" optical refraction={19}>
+      <Glass className="login-panel" optical edgeShift={19}>
         <span className="login-brand"><Gift size={19} /> Quà Nhỏ Studio</span>
         <h1>{titles[mode]}</h1>
         <p>Trang mẫu. Hãy dùng thông tin giả để thử.</p>
