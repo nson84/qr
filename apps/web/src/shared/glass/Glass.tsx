@@ -3,7 +3,7 @@ import { useId, type ReactNode, type PointerEvent, type CSSProperties } from 're
 let frame = 0;
 export function trackGlass(event: PointerEvent<HTMLElement>) {
   const panel = (event.target as HTMLElement).closest<HTMLElement>(
-    '.glass, .button, .icon-button, .template-card',
+    '.glass, .button, .icon-button',
   );
   if (!panel || event.pointerType === 'touch' ||
       panel.closest('[data-motion="false"]') ||
@@ -21,7 +21,7 @@ export function trackGlass(event: PointerEvent<HTMLElement>) {
   });
 }
 
-export function Glass({ children, className = '', refraction = 12, optical = false }: {
+export function Glass({ children, className = '', refraction = 5, optical = false }: {
   children: ReactNode; className?: string; refraction?: number; optical?: boolean;
 }) {
   const id = useId();
@@ -31,8 +31,8 @@ export function Glass({ children, className = '', refraction = 12, optical = fal
         <>
           <svg className="optical-defs" aria-hidden="true" focusable="false">
             <filter id={id}>
-              <feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale={refraction} xChannelSelector="R" yChannelSelector="G" />
+              <feTurbulence type="fractalNoise" baseFrequency=".009 .014" numOctaves="1" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale={Math.min(12, Math.max(0, refraction))} xChannelSelector="R" yChannelSelector="G" />
             </filter>
           </svg>
           <span className="glass-refraction" aria-hidden="true" style={{ '--glass-filter': `url("#${id}")` } as CSSProperties} />

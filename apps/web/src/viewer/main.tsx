@@ -5,6 +5,7 @@ import { readPreference } from '../shared/preferences';
 import { templates } from '../templates/catalog';
 import { TemplateArt } from '../templates/TemplateArt';
 import '../shared/base.css';
+import '../shared/glass/glass.css';
 import '../templates/art.css';
 import './viewer.css';
 

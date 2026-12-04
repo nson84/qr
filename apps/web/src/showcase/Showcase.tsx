@@ -5,14 +5,14 @@ import './showcase.css';
 
 const controls = [
   ['opacity', 'Độ đục', 15, 95, 58, '--glass-opacity', '%'],
-  ['blur', 'Độ mờ', 0, 30, 16, '--glass-blur', 'px'],
-  ['refraction', 'Khúc xạ', 0, 35, 12, null, ''],
-  ['depth', 'Độ dày', 1, 12, 4, '--glass-depth', 'px'],
+  ['blur', 'Độ mờ', 0, 20, 8, '--glass-blur', 'px'],
+  ['refraction', 'Khúc xạ', 0, 12, 5, null, ''],
+  ['depth', 'Độ dày', 2, 5, 3, '--glass-depth', 'px'],
   ['glow', 'Ánh sáng viền', 0, 100, 65, '--glass-glow', '%'],
   ['shadow', 'Bóng đổ', 0, 40, 19, '--glass-shadow', '%'],
   ['dispersion', 'Tán sắc', 0, 65, 26, '--glass-dispersion', '%'],
   ['speed', 'Thời lượng chuyển động', .5, 2, 1, '--glass-speed', ''],
-  ['radius', 'Bo góc', 8, 36, 24, '--glass-radius', 'px'],
+  ['radius', 'Bo góc', 8, 28, 18, '--glass-radius', 'px'],
 ] as const;
 const samples = [
   { name:'Thiệp Galaxy', type:'Kỷ niệm', status:'Bản nháp' },
@@ -20,14 +20,19 @@ const samples = [
   { name:'Thư gửi người thương', type:'Tình yêu', status:'Bản nháp' },
   { name:'Một ngày đáng nhớ', type:'Kỷ niệm', status:'Đã xem' },
 ];
+const crystals = [
+  ['clear', 'Pure Crystal'], ['blue', 'Glacier Blue'], ['jade', 'Jade Crystal'],
+  ['amethyst', 'Amethyst'], ['rose', 'Rose Quartz'], ['champagne', 'Champagne'], ['smoky', 'Smoky Crystal'],
+];
 const tabs = ['Tổng quan', 'Bản nháp', 'Yêu thích'];
 
 export default function Showcase() {
   const [values, setValues] = useState<Record<string, number>>(() =>
     Object.fromEntries(controls.map(([key, , , , initial]) => [key, initial])),
   );
-  const [dark, setDark] = useState(false);
-  const [background, setBackground] = useState('#c9bfd8');
+  const [scene, setScene] = useState('light');
+  const [crystal, setCrystal] = useState('blue');
+  const [background, setBackground] = useState('#f5f8f9');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [favorite, setFavorite] = useState(false);
@@ -63,7 +68,7 @@ export default function Showcase() {
   }
 
   return (
-    <main className="glass-page showcase" data-theme={dark ? 'dark' : 'light'} style={style} onPointerMove={trackGlass}>
+    <main className="glass-page showcase" data-theme={scene} style={style} onPointerMove={trackGlass}>
       <nav className="kit-nav" aria-label="Điều hướng showcase">
         <a className="button ghost" href="/"><ArrowLeft size={17} /> Studio</a>
         <a className="button secondary" href="/login-demo">Đăng nhập mẫu</a>
@@ -76,7 +81,12 @@ export default function Showcase() {
       <div className="kit-layout">
         <Glass className="kit-settings" optical refraction={values.refraction}>
           <h2 id="vat-lieu">Vật liệu và giao diện</h2>
-          <label className="kit-switch"><input type="checkbox" role="switch" checked={dark} onChange={(event) => setDark(event.target.checked)} /> Giao diện tối</label>
+          <label className="kit-range">Nền kiểm thử<select value={scene} onChange={(event) => setScene(event.target.value)}>
+            <option value="light">Sáng</option><option value="dark">Tối</option><option value="grid">Có chi tiết</option>
+          </select></label>
+          <label className="kit-range">Màu kính<select value={crystal} onChange={(event) => setCrystal(event.target.value)}>
+            {crystals.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select></label>
           <label className="kit-color">Màu nền <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label>
           {controls.map(([key, label, min, max, , , unit]) => (
             <label className="kit-range" key={key}>
@@ -90,8 +100,8 @@ export default function Showcase() {
           <Glass>
             <h2>Nút</h2>
             <div className="kit-row">
-              <button className="button primary" onClick={() => setNotice('Đã chọn thao tác chính.')}>Thao tác chính</button>
-              <button className="button secondary" onClick={() => setNotice('Đã chọn thao tác phụ.')}>Thao tác phụ</button>
+              <button className="button" data-crystal={crystal} onClick={() => setNotice('Đã chọn kính màu.')}>Kính màu</button>
+              <button className="button secondary" onClick={() => setNotice('Đã chọn thao tác phụ.')}>Kính trong</button>
               <button className="button outline" onClick={() => modal.current?.showModal()}>Xem chi tiết</button>
               <button className="button ghost" onClick={() => setNotice('Đã chọn nút trong suốt.')}>Trong suốt</button>
               <button className="icon-button favorite" aria-label="Yêu thích" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}><Heart size={19} fill={favorite ? 'currentColor' : 'none'} /></button>
@@ -124,6 +134,7 @@ export default function Showcase() {
             </div>
             <p role="status">Đang xem {tabs[tab].toLowerCase()}</p>
             <div className="kit-row">
+              <label className="kit-switch"><input className="crystal-switch" type="checkbox" role="switch" /> Bật thông báo mẫu</label>
               <label><input type="checkbox" /> Ghim dự án</label>
               <label><input type="radio" name="visibility" defaultChecked /> Riêng tư</label>
               <label><input type="radio" name="visibility" /> Chia sẻ</label>
@@ -169,7 +180,7 @@ export default function Showcase() {
           <Glass>
             <h2 id="chuyen-dong">Thử chuyển động</h2>
             <button className="button outline" aria-pressed={preview} onClick={() => setPreview(!preview)}>Thử nghiêng thẻ</button>
-            <div className="kit-motion glass-tilt" data-preview={preview}><span className="kit-skeleton" aria-hidden="true" /><span>Mẫu tải nội dung</span></div>
+            <div className="kit-motion glass-tilt" data-preview={preview}><span className="kit-liquid" aria-hidden="true" /><span className="kit-skeleton" aria-hidden="true" /><span>Mẫu tải nội dung</span></div>
             <label className="kit-range">Tiến độ<input type="range" value={progress} onChange={(event) => setProgress(Number(event.target.value))} /></label>
             <progress value={progress} max={100} aria-label="Tiến độ mẫu" />
           </Glass>

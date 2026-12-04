@@ -6,12 +6,12 @@
   place-items:center;
   padding:5rem 1rem 2rem;
   overflow:hidden;
-  background:#211f19;
-  --glass-scene:linear-gradient(140deg,#776236,#251e12,#ecc378,#74714e,#372919);
+  background:#15212c;
+  --glass-scene:linear-gradient(140deg,#afc1ce,#263541,#b9dff7,#627b8e,#24313e);
 }
 .login-demo nav { position:absolute; inset:1rem auto auto 1rem; z-index:1; }
 .login-demo nav a { background:#171a22ac; }
-.login-scene { position:absolute; z-index:-1; inset:0; overflow:hidden; pointer-events:none; background:linear-gradient(165deg,#a09581,#5a5043 33%,#1c1e18 70%); }
+.login-scene { position:absolute; z-index:-1; inset:0; overflow:hidden; pointer-events:none; background:linear-gradient(165deg,#9eacb8,#536572 33%,#182630 70%); }
 .login-scene i {
   position:absolute;
   width:min(112vw,1050px);
@@ -21,9 +21,9 @@
   top:6%;
   transform:rotate(-29deg);
   background:
-    radial-gradient(ellipse at 37% 18%,#c4b4a4 0%,transparent 23%),
-    radial-gradient(ellipse at 29% 55%,#cf9a3a 2%,#785415 37%,transparent 62%),
-    radial-gradient(ellipse at 63% 40%,#605f37 3%,#35351e 45%,#191a12 73%);
+    radial-gradient(ellipse at 37% 18%,#daeaf5 0%,transparent 23%),
+    radial-gradient(ellipse at 29% 55%,#92bacf 2%,#46758d 37%,transparent 62%),
+    radial-gradient(ellipse at 63% 40%,#527b92 3%,#384c5b 45%,#202f3b 73%);
   box-shadow:inset 0 2px 6px #fff6,inset 0 -24px 74px #16150d,0 50px 85px #0909048c;
 }
 .login-scene i:nth-child(2) {
@@ -32,18 +32,18 @@
   top:-17%;
   transform:rotate(26deg);
   border-radius:28% 30% 32% 33%;
-  background:linear-gradient(142deg,#49412b,#7b7048 32%,#191b11 78%);
+  background:linear-gradient(142deg,#354a56,#758e9d 32%,#16232d 78%);
 }
 .login-scene i:nth-child(3) {
   width:min(64vw,660px);
   top:65%;
   left:-9%;
-  background:radial-gradient(ellipse at 56% 2%,#dfaf55,#945b16 37%,#402410 74%);
+  background:radial-gradient(ellipse at 56% 2%,#accde0,#426981 37%,#203443 74%);
   transform:rotate(17deg);
 }
 .login-panel {
   width:min(100%,405px);
-  --glass-fill:#211c17;
+  --glass-fill:#1e2b36;
   --glass-opacity:74%;
   --glass-glow:44%;
   --glass-radius:26px;
@@ -51,15 +51,15 @@
   padding:clamp(1.25rem,5vw,2.4rem);
 }
 .login-panel h1 { margin:.9rem 0 .25rem; font-size:clamp(1.7rem,5vw,2.2rem); }
-.login-panel p { color:#e6dac8; font-size:.91rem; }
+.login-panel p { color:#e1eaf1; font-size:.91rem; }
 .login-brand { display:flex; align-items:center; gap:.5rem; font-weight:650; }
 .login-panel form,.login-panel form label { display:grid; gap:.45rem; min-width:0; }
 .login-panel form { gap:.9rem; margin:1.15rem 0 .8rem; }
 .login-password { position:relative; }
 .login-password input { padding-right:3rem !important; }
-.login-password .icon-button { position:absolute; right:.32rem; bottom:.29rem; width:34px; height:34px; color:#fff4e3; background:#e9d7ba26; }
+.login-password .icon-button { position:absolute; right:.32rem; bottom:.29rem; width:34px; height:34px; color:#edfaff; background:#dceeff26; }
 .login-panel .login-options { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; font-size:.86rem; }
 .login-options label { display:flex !important; align-items:center; }
-.login-link { border:0; background:none; padding:.12rem 0; color:#ffebc1; text-decoration:underline; text-underline-offset:3px; }
-.login-panel .login-submit { background-color:#67441d; color:#fff9ee; }
+.login-link { border:0; background:none; padding:.12rem 0; color:#cbe9ff; text-decoration:underline; text-underline-offset:3px; }
+.login-panel .login-submit { --crystal-tint:#b9dff7; --crystal-edge:#75a9ce; }
 .login-result:not(:empty) { margin:.75rem 0; }

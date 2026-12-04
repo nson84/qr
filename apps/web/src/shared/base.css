@@ -1,16 +1,20 @@
 :root {
   font-family:"Nunito Sans","Segoe UI",sans-serif;
-  color:#27203f;
-  background:#e8e0f2;
+  color:#17212b;
+  background:#f5f8f9;
   font-synthesis:none;
   line-height:1.45;
-  --ink:#27203f;
-  --muted:#534969;
-  --line:#ffffffad;
-  --line-control:#817497;
-  --focus:#6744b4;
-  --glass:linear-gradient(145deg,#ffffffa6,#ffffff39);
-  --shadow:inset 0 1px 1px #fff, 0 10px 24px #39285918;
+  --ink:#17212b;
+  --muted:#586775;
+  --text-muted:#6f7e8b;
+  --surface:#fff;
+  --background:#f5f8f9;
+  --background-secondary:#edf2f5;
+  --line:#cdd8df;
+  --line-control:#879caa;
+  --focus:#27678d;
+  --glass:linear-gradient(145deg,#fffffff0,#f4f8faaa);
+  --shadow:0 2px 3px #15212c12,0 10px 24px #15212c0e;
 }
 
 *,*::before,*::after {
@@ -47,74 +51,15 @@ h1,h2,h3,p {
   margin:0;
 }
 
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible {
   outline:3px solid var(--focus);
   outline-offset:3px;
-}
-
-.button {
-  min-height:43px;
-  padding:.56rem 1rem;
-  border-radius:999px;
-  border:1px solid transparent;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:.53rem;
-  white-space:nowrap;
-  color:var(--ink);
-  font-weight:750;
-  font-size:.94rem;
-  background:#f6fcf6;
-  transition:transform .18s,filter .18s,box-shadow .18s;
-}
-
-.button:hover,.icon-button:hover,.category:hover {
-  filter:brightness(1.04);
-  transform:translateY(-1px);
-}
-
-.button:active,.icon-button:active {
-  transform:translateY(1px);
-}
-
-.button,.icon-button,.profile,.category,.nav-item.nav-home {
-  --candy:#f3effa;
-  background-image:
-    radial-gradient(ellipse at 28% 0%,#ffffffbf,transparent 38%),
-    linear-gradient(180deg,#ffffffa8 0%,#ffffff55 43%,transparent 49%,#0000000a 80%,#ffffff45 100%);
-  background-color:var(--candy);
-  border:1px solid #ffffffbc;
-  box-shadow:inset 0 1px 1px #fffffff0,inset 0 -2px 4px #59417524,0 3px 9px #39285926;
-}
-
-.button.primary,.nav-item.nav-home {
-  --candy:#6241b1;
-  background-image:linear-gradient(155deg,#8967da,#54339e 78%);
-  color:white;
-  text-shadow:0 1px 2px #382361;
-}
-
-
-.button.outline { --candy:#a9dafa; }
-.button.mint { --candy:#90dfb9; }
-.button.cream { --candy:#ffbbcb; }
-.button.quiet { --candy:#d4bff1; }
-
-.icon-button {
-  display:inline-grid;
-  place-items:center;
-  color:var(--ink);
-  width:43px;
-  height:43px;
-  border-radius:50%;
-  transition:transform .18s,filter .18s;
 }
 
 .text-button {
   border:0;
   background:none;
-  color:#533195;
+  color:#285c7b;
   font-weight:700;
   text-decoration:underline;
   text-underline-offset:3px;

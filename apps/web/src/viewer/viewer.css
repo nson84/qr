@@ -3,7 +3,7 @@
   display:grid;
   place-items:center;
   padding:1rem;
-  background:radial-gradient(ellipse at 15% 10%,#f6dfd2,transparent 60%),radial-gradient(ellipse at 85% 80%,#b4e5ed,transparent 60%),#cec0ef;
+  background:radial-gradient(ellipse at 50% 0%,#fff,var(--background-secondary));
 }
 
 .gift-card {
@@ -45,7 +45,7 @@
 .return-link {
   display:inline-block;
   margin-top:1.05rem;
-  color:#533195;
+  color:#285c7b;
   font-size:.9rem;
   text-decoration:underline;
   text-underline-offset:3px;

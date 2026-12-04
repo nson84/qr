@@ -1,6 +1,6 @@
 import { Glass, trackGlass } from '../shared/glass/Glass';
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Clock3, Compass, Folder, Heart, House, Image, Plus, Search, Settings, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Folder, Heart, House, Image, Plus, Search, Settings, Layers3, QrCode, Maximize, Minimize } from 'lucide-react';
 import { GiftEditor } from '../editor/GiftEditor';
 import { readDraft, type Draft } from '../shared/drafts';
 import { readPreference, writePreference } from '../shared/preferences';
@@ -9,6 +9,9 @@ import { TemplateArt } from '../templates/TemplateArt';
 
 type Gallery = 'all' | 'drafts' | 'favorites';
 
+const minSidebar = 184;
+const maxSidebar = 360;
+
 const galleryTitles = { all: 'Thư viện mẫu', drafts: 'Bản nháp của bạn', favorites: 'Mẫu yêu thích' };
 
 function searchable(value: string) {
@@ -16,8 +19,15 @@ function searchable(value: string) {
 }
 
 export function App() {
+  const studio = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLElement>(null);
+  const resizeStart = useRef<{ x: number; width: number } | null>(null);
+  const [sidebarWidth, setSidebarWidth] = useState(220);
+  const [fullScreen, setFullScreen] = useState(false);
+  const [fullScreenError, setFullScreenError] = useState(false);
   const [editing, setEditing] = useState<Template>();
-  const [gallery, setGallery] = useState<Gallery>('all');
+  const [section, setSection] = useState<Gallery | 'home' | 'settings'>('home');
+  const gallery = section === 'home' || section === 'settings' ? 'all' : section;
   const [filter, setFilter] = useState('');
   const [favorites, setFavorites] = useState(() => readPreference<Template['id'][]>('favorites', []));
   const [motion, setMotion] = useState(() => readPreference('motion', true));
@@ -33,10 +43,80 @@ export function App() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    const syncFullScreen = () => setFullScreen(document.fullscreenElement === studio.current);
+    document.addEventListener('fullscreenchange', syncFullScreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullScreen);
+  }, []);
+
+  async function toggleFullScreen() {
+    setFullScreenError(false);
+    try {
+      if (document.fullscreenElement === studio.current) await document.exitFullscreen();
+      else await studio.current?.requestFullscreen();
+    } catch {
+      setFullScreenError(true);
+    }
+  }
+
+  function resizeSidebar(width: number) {
+    setSidebarWidth(Math.max(minSidebar, Math.min(maxSidebar, Math.round(width))));
+  }
+
+  function startResize(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.focus();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    resizeStart.current = { x: event.clientX, width: sidebarWidth };
+  }
+
+  function moveResize(event: PointerEvent<HTMLDivElement>) {
+    const start = resizeStart.current;
+    if (start && event.currentTarget.hasPointerCapture(event.pointerId)) {
+      resizeSidebar(start.width + event.clientX - start.x);
+    }
+  }
+
+  function resizeByKey(event: KeyboardEvent<HTMLDivElement>) {
+    const step = { ArrowLeft: -16, ArrowRight: 16 }[event.key];
+    if (step === undefined && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    resizeSidebar(event.key === 'Home' ? minSidebar : event.key === 'End' ? maxSidebar : sidebarWidth + (step ?? 0));
+  }
+
   function openGallery(mode: Gallery) {
-    setGallery(mode);
+    setEditing(undefined);
+    setSection(mode);
     setFilter('');
-    document.getElementById('thu-vien')?.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => document.getElementById('thu-vien')?.scrollIntoView({ block: 'start' }));
+  }
+
+  function goHome() {
+    setEditing(undefined);
+    setSection('home');
+    setFilter('');
+    content.current?.scrollTo({ top: 0 });
+  }
+
+  function editTemplate(template: Template) {
+    setEditing(template);
+    content.current?.scrollTo({ top: 0 });
+  }
+
+  function closeEditor() {
+    setEditing(undefined);
+    requestAnimationFrame(() => document.getElementById('library-title')?.focus());
+  }
+
+  function openSettings(event: MouseEvent<HTMLAnchorElement>) {
+    setMenu(null);
+    setSection('settings');
+    setFilter('');
+    if (!editing) return;
+    event.preventDefault();
+    setEditing(undefined);
+    requestAnimationFrame(() => document.getElementById('tuy-chon')?.scrollIntoView());
   }
 
   function toggleFavorite(id: Template['id']) {
@@ -52,78 +132,98 @@ export function App() {
   });
 
   return (
-    <div className="studio" data-motion={motion} onPointerMove={trackGlass}>
+    <div ref={studio} className="studio" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties} data-motion={motion} onPointerMove={trackGlass}>
       <header className="topbar" id="trang-chu">
-        <a className="brand" href="#trang-chu" aria-label="Quà Nhỏ Studio, trang chủ">
-          <span className="brand-mark"><Gift size={30} /></span><span><strong>Quà Nhỏ Studio</strong><small>Tạo quà số theo cách của bạn</small></span>
+        <a className="brand" href="#trang-chu" onClick={goHome} aria-label="Quà Nhỏ Studio, trang chủ">
+          <span className="brand-mark"><Gift size={30} /></span><span><strong>Quà Nhỏ Studio</strong></span>
         </a>
         <div className="header-actions">
+          <button className="button primary create-button" type="button" onClick={() => editTemplate(templates[0])}><Plus size={19} /><span>Tạo quà</span></button>
           <button className="icon-button round" type="button" aria-label="Thông báo" aria-expanded={menu === 'notices'} onClick={() => setMenu(menu === 'notices' ? null : 'notices')}><Bell size={21} /></button>
           <button className="icon-button round" type="button" aria-label="Hướng dẫn" aria-expanded={menu === 'help'} onClick={() => setMenu(menu === 'help' ? null : 'help')}><CircleHelp size={21} /></button>
-          <button className="profile" type="button" aria-label="Tùy chọn studio" aria-expanded={menu === 'profile'} onClick={() => setMenu(menu === 'profile' ? null : 'profile')}><span><UserRound size={21} /></span><ChevronDown size={18} /></button>
+          <button className="button profile" type="button" aria-label="Tùy chọn studio" aria-expanded={menu === 'profile'} onClick={() => setMenu(menu === 'profile' ? null : 'profile')}><span><UserRound size={21} /></span><ChevronDown size={18} /></button>
+          {document.fullscreenEnabled && (
+            <button type="button" className="icon-button round fullscreen-button" onClick={toggleFullScreen}
+              aria-label={fullScreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
+              title={fullScreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}>
+              {fullScreen ? <Minimize size={18} /> : <Maximize size={18} />}
+            </button>
+          )}
+          {fullScreenError && <p className="header-popover" role="status">Trình duyệt không thể bật chế độ toàn màn hình.</p>}
           {menu && <div className="header-popover">
             {menu === 'notices' && <><strong>Thông báo</strong><p>{drafts.length ? `Bạn có ${drafts.length} bản nháp trên thiết bị này.` : 'Bạn chưa có bản nháp nào.'}</p></>}
             {menu === 'help' && <><strong>Cách tạo quà</strong><p>Chọn mẫu, thêm ảnh và lời chúc, rồi lưu để xem trước.</p></>}
-            {menu === 'profile' && <a href="#tuy-chon" onClick={() => setMenu(null)}>Tùy chọn hiển thị</a>}
+            {menu === 'profile' && <a href="#tuy-chon" onClick={openSettings}>Tùy chọn hiển thị</a>}
           </div>}
         </div>
       </header>
 
-      <aside className="sidebar" aria-label="Điều hướng studio">
+      <aside id="studio-sidebar" className="sidebar" aria-label="Điều hướng studio">
         <nav>
-          <a href="#trang-chu" className="nav-item nav-home"><House size={20} /> <span>Trang chủ</span></a>
-          <button className="nav-item" type="button" onClick={() => openGallery('drafts')}><Folder size={20} /><span>Bản nháp</span></button>
-          <button className="nav-item" type="button" onClick={() => openGallery('all')}><Image size={20} /><span>Thư viện</span></button>
-          <button className="nav-item" type="button" onClick={() => openGallery('favorites')}><Heart size={20} /><span>Yêu thích</span></button>
-          <a className="nav-item" href="#tuy-chon"><Settings size={20} /><span>Tùy chọn</span></a>
-          <a className="nav-item" href="/showcase"><Sparkles size={20} /><span>Bộ giao diện</span></a>
+          <a href="#trang-chu" onClick={goHome} className="nav-item" aria-current={section === 'home' ? 'location' : undefined}><House size={20} /> <span>Trang chủ</span></a>
+          <button className="nav-item" type="button" aria-current={section === 'drafts' ? 'location' : undefined} onClick={() => openGallery('drafts')}><Folder size={20} /><span>Bản nháp</span>{drafts.length > 0 && <small className="draft-count">{drafts.length}</small>}</button>
+          <button className="nav-item" type="button" aria-current={section === 'all' ? 'location' : undefined} onClick={() => openGallery('all')}><Image size={20} /><span>Thư viện</span></button>
+          <button className="nav-item" type="button" aria-current={section === 'favorites' ? 'location' : undefined} onClick={() => openGallery('favorites')}><Heart size={20} /><span>Yêu thích</span></button>
+          <a className="nav-item" href="#tuy-chon" onClick={openSettings} aria-current={section === 'settings' ? 'location' : undefined}><Settings size={20} /><span>Tùy chọn</span></a>
+          <a className="nav-item" href="/showcase"><Layers3 size={20} /><span>Bộ giao diện</span></a>
         </nav>
       </aside>
 
-      <main className="studio-main">
-        <div className="studio-intro">
-          <Glass className="studio-controls" optical>
-            <section aria-labelledby="actions-heading" className="quick-section">
-              <h2 id="actions-heading">Thao tác nhanh</h2>
-              <div className="quick-actions">
-                <button className="button primary" type="button" onClick={() => setEditing(templates[0])}><Gift size={18} /> Bắt đầu</button>
-                <button className="button outline" type="button" onClick={() => openGallery('all')}><Compass size={19} /> Khám phá</button>
-                <button className="button mint" type="button" onClick={() => setEditing(templates[0])}><Plus size={20} /> Tạo quà</button>
-                <button className="button cream" type="button" onClick={() => openGallery('favorites')}><Heart size={18} /> Yêu thích</button>
-                <a className="button quiet" href="#tuy-chon">Tùy chọn <ChevronDown size={18} /></a>
-              </div>
-            </section>
-            <div className="dashboard-grid">
-              <section aria-labelledby="search-title"><h2 id="search-title">Tìm mẫu quà</h2>
-                <form className="search" onSubmit={(event) => { event.preventDefault(); document.getElementById('thu-vien')?.scrollIntoView(); }}>
-                  <Search size={20} /><input aria-labelledby="search-title" value={filter} onChange={(event) => { setFilter(event.target.value); setGallery('all'); }} placeholder="Nhập tên mẫu…" /><button type="submit" aria-label="Xem kết quả tìm kiếm"><ArrowRight size={18} /></button>
-                </form>
-              </section>
-              <section aria-labelledby="options-title" id="tuy-chon"><h2 id="options-title">Tùy chọn hiển thị</h2>
-                <label className="motion-option"><input type="checkbox" role="switch" checked={motion} onChange={(event) => { setMotion(event.target.checked); writePreference('motion', event.target.checked); }} /><span className="toggle-track" aria-hidden="true" /><span>Hiệu ứng chuyển động</span></label>
-              </section>
-              <section aria-labelledby="drafts-title"><h2 id="drafts-title">Dự án của tôi</h2>
-                <button className="draft-tile" onClick={() => openGallery('drafts')} type="button"><span className="folder-icon"><Folder size={34} fill="currentColor" /></span><span><strong>Bản nháp của tôi</strong><small>{draftError ? 'Chưa đọc được bản nháp' : `${drafts.length} bản nháp trên thiết bị này`}</small></span><Clock3 className="draft-clock" size={17} /></button>
-              </section>
-              <section aria-labelledby="categories-title"><h2 id="categories-title">Chọn theo dịp</h2>
-                <div className="category-row">{templates.map((template) => <button key={template.id} type="button" className={`category category-${template.id}`} onClick={() => { setGallery('all'); setFilter(template.category); document.getElementById('thu-vien')?.scrollIntoView(); }}><span aria-hidden="true">{template.id === 'galaxy' ? '✦' : template.id === 'birthday' ? '✿' : '♥'}</span>{template.category}</button>)}</div>
-              </section>
-            </div>
-          </Glass>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-waves" aria-hidden="true"><span className="hero-orb" /></div>
-          <div className="hero-copy"><h1 id="hero-title">Một món quà thật xinh!</h1><p>Gửi ảnh kỷ niệm và lời chúc theo cách của riêng bạn.</p><button className="button primary" type="button" onClick={() => openGallery('all')}> Chọn mẫu quà <ArrowDown size={18} /></button></div>
-        </section>
-        </div>
+      <div className="sidebar-resizer" role="separator" tabIndex={0} aria-label="Độ rộng thanh điều hướng"
+        aria-orientation="vertical" aria-controls="studio-sidebar"
+        aria-valuemin={minSidebar} aria-valuemax={maxSidebar} aria-valuenow={sidebarWidth}
+        onPointerDown={startResize} onPointerMove={moveResize}
+        onLostPointerCapture={() => { resizeStart.current = null; }}
+        onKeyDown={resizeByKey} />
 
-        <section id="thu-vien" className="library" aria-labelledby="library-title">
-          <div className="library-heading"><div><h2 id="library-title"><Sparkles size={23} /> {galleryTitles[gallery]}</h2>{filter.trim() && <p>Kết quả cho “{filter.trim()}”</p>}</div>{(gallery !== 'all' || filter) && <button className="text-button" type="button" onClick={() => openGallery('all')}>Xem tất cả</button>}</div>
-          {visible.length > 0 ? <div className="template-grid">{visible.map((template) => (
-            <article className="template-card" key={template.id}><TemplateArt id={template.id} /><div className="template-copy"><h3>{template.name}</h3><p>{template.description}</p><div className="template-actions"><button className="button outline" type="button" onClick={() => setEditing(template)}>{gallery === 'drafts' ? 'Mở bản nháp' : 'Dùng mẫu'}</button><button className="icon-button favorite" aria-label={`Yêu thích ${template.name}`} aria-pressed={favorites.includes(template.id)} type="button" onClick={() => toggleFavorite(template.id)}><Heart size={20} fill={favorites.includes(template.id) ? 'currentColor' : 'none'} /></button></div></div></article>
-          ))}</div> : <p className="empty-state">{gallery === 'drafts' ? (draftError ? 'Chưa đọc được bản nháp trên thiết bị này.' : 'Chưa có bản nháp. Hãy chọn mẫu để bắt đầu.') : gallery === 'favorites' ? 'Bấm trái tim ở mẫu bạn thích để lưu tại đây.' : 'Không tìm thấy mẫu có tên này.'}</p>}
-        </section>
+      <main ref={content} className="studio-main" tabIndex={0} aria-label="Nội dung Studio">
+        {editing ? (
+          <GiftEditor key={editing.id} template={editing} close={closeEditor} />
+        ) : (
+          <>
+            <Glass className="studio-hero" optical refraction={5}>
+              <div className="hero-copy">
+                <h1>Tạo quà số từ mẫu</h1>
+                <p>Thêm ảnh và lời chúc, rồi lưu để xem trước món quà.</p>
+                <button className="button primary" type="button" onClick={() => openGallery('all')}>Chọn mẫu quà <ArrowDown size={18} /></button>
+              </div>
+              <div className="studio-sculpture" aria-hidden="true">
+                <span className="sculpture-code"><QrCode size={96} strokeWidth={1.25} /></span>
+                <span className="sculpture-gift"><Gift size={42} strokeWidth={1.4} /></span>
+              </div>
+            </Glass>
+            <section id="thu-vien" className="library" aria-labelledby="library-title">
+              <div className="library-heading"><div><h2 id="library-title" tabIndex={-1}>{galleryTitles[gallery]}</h2>{filter.trim() && <p>Kết quả cho “{filter.trim()}”</p>}</div>{(gallery !== 'all' || filter) && <button className="text-button" type="button" onClick={() => openGallery('all')}>Xem tất cả</button>}</div>
+              <div className="library-tools">
+                <form className="search" role="search" onSubmit={(event) => event.preventDefault()}>
+                  <Search size={18} aria-hidden="true" />
+                  <input aria-label="Tìm mẫu quà" value={filter} onChange={(event) => { setFilter(event.target.value); setSection('all'); }} placeholder="Tìm mẫu quà…" />
+                  <button type="submit" aria-label="Xem kết quả tìm kiếm" onClick={() => document.getElementById('library-title')?.focus()}><ArrowRight size={18} /></button>
+                </form>
+                <div className="category-row" aria-label="Lọc theo dịp">
+                  {templates.map((template) => (
+                    <button key={template.id} type="button" className="button category"
+                      aria-pressed={gallery === 'all' && filter === template.category}
+                      onClick={() => { setSection('all'); setFilter(filter === template.category ? '' : template.category); }}>
+                      {template.category}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {visible.length > 0 ? <div className="template-grid">{visible.map((template) => (
+                <article className="template-card" key={template.id}><TemplateArt id={template.id} /><div className="template-copy"><h3>{template.name}</h3><p>{template.description}</p><div className="template-actions"><button className="button outline" type="button" onClick={() => editTemplate(template)}>{gallery === 'drafts' ? 'Mở bản nháp' : 'Dùng mẫu'}</button><button className="icon-button favorite" aria-label={`Yêu thích ${template.name}`} aria-pressed={favorites.includes(template.id)} type="button" onClick={() => toggleFavorite(template.id)}><Heart size={20} fill={favorites.includes(template.id) ? 'currentColor' : 'none'} /></button></div></div></article>
+              ))}</div> : <p className="empty-state">{gallery === 'drafts' ? (draftError ? 'Chưa đọc được bản nháp trên thiết bị này.' : 'Chưa có bản nháp. Hãy chọn mẫu để bắt đầu.') : gallery === 'favorites' ? 'Bấm trái tim ở mẫu bạn thích để lưu tại đây.' : 'Không tìm thấy mẫu có tên này.'}</p>}
+            </section>
+            <section id="tuy-chon" className="studio-settings" aria-labelledby="options-title">
+              <h2 id="options-title">Tùy chọn hiển thị</h2>
+              <label className="motion-option">
+                <input type="checkbox" role="switch" checked={motion} onChange={(event) => { setMotion(event.target.checked); writePreference('motion', event.target.checked); }} />
+                Hiệu ứng chuyển động
+              </label>
+            </section>
+          </>
+        )}
       </main>
-      {editing && <GiftEditor key={editing.id} template={editing} close={() => setEditing(undefined)} />}
     </div>
   );
 }
