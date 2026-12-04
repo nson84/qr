@@ -1,16 +1,16 @@
 :root {
   font-family:"Nunito Sans","Segoe UI",sans-serif;
-  color:#12483f;
-  background:#eaf4eb;
+  color:#27203f;
+  background:#e8e0f2;
   font-synthesis:none;
   line-height:1.45;
-  --ink:#11473e;
-  --muted:#426961;
-  --line:#b6d1c2;
-  --line-control:#7da792;
-  --mint:#279e71;
-  --white:#fffefa;
-  --shadow:0 2px 5px #25604c12;
+  --ink:#27203f;
+  --muted:#534969;
+  --line:#ffffffad;
+  --line-control:#817497;
+  --focus:#6744b4;
+  --glass:linear-gradient(145deg,#ffffffa6,#ffffff39);
+  --shadow:inset 0 1px 1px #fff, 0 10px 24px #39285918;
 }
 
 *,*::before,*::after {
@@ -48,7 +48,7 @@ h1,h2,h3,p {
 }
 
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {
-  outline:3px solid #0b906b;
+  outline:3px solid var(--focus);
   outline-offset:3px;
 }
 
@@ -79,19 +79,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 }
 
 .button,.icon-button,.profile,.category,.nav-item.nav-home {
-  --candy:#a6ddc9;
+  --candy:#f3effa;
   background-image:
     radial-gradient(ellipse at 28% 0%,#ffffffbf,transparent 38%),
     linear-gradient(180deg,#ffffffa8 0%,#ffffff55 43%,transparent 49%,#0000000a 80%,#ffffff45 100%);
   background-color:var(--candy);
-  border:1px solid color-mix(in srgb,var(--candy),#264b42 35%);
-  box-shadow:inset 0 1px 1px #fffffff0,inset 0 -2px 3px #24403925,0 2px 3px #24403920;
+  border:1px solid #ffffffbc;
+  box-shadow:inset 0 1px 1px #fffffff0,inset 0 -2px 4px #59417524,0 3px 9px #39285926;
 }
 
 .button.primary,.nav-item.nav-home {
-  --candy:#16805e;
+  --candy:#6241b1;
+  background-image:linear-gradient(155deg,#8967da,#54339e 78%);
   color:white;
-  text-shadow:0 1px 2px #134637;
+  text-shadow:0 1px 2px #382361;
 }
 
 
@@ -113,7 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .text-button {
   border:0;
   background:none;
-  color:#146849;
+  color:#533195;
   font-weight:700;
   text-decoration:underline;
   text-underline-offset:3px;

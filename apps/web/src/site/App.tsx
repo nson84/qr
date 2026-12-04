@@ -1,3 +1,4 @@
+import { Glass, trackGlass } from '../shared/glass/Glass';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Clock3, Compass, Folder, Heart, House, Image, Plus, Search, Settings, Sparkles } from 'lucide-react';
 import { GiftEditor } from '../editor/GiftEditor';
@@ -51,9 +52,8 @@ export function App() {
   });
 
   return (
-    <div className="studio" data-motion={motion}>
+    <div className="studio" data-motion={motion} onPointerMove={trackGlass}>
       <header className="topbar" id="trang-chu">
-        <div className="header-wave" aria-hidden="true" />
         <a className="brand" href="#trang-chu" aria-label="Quà Nhỏ Studio, trang chủ">
           <span className="brand-mark"><Gift size={30} /></span><span><strong>Quà Nhỏ Studio</strong><small>Tạo quà số theo cách của bạn</small></span>
         </a>
@@ -76,45 +76,45 @@ export function App() {
           <button className="nav-item" type="button" onClick={() => openGallery('all')}><Image size={20} /><span>Thư viện</span></button>
           <button className="nav-item" type="button" onClick={() => openGallery('favorites')}><Heart size={20} /><span>Yêu thích</span></button>
           <a className="nav-item" href="#tuy-chon"><Settings size={20} /><span>Tùy chọn</span></a>
+          <a className="nav-item" href="/showcase"><Sparkles size={20} /><span>Bộ giao diện</span></a>
         </nav>
-        <div className="sidebar-art" aria-hidden="true"><span /><span /></div>
       </aside>
 
       <main className="studio-main">
-        <div className="page-heading"><Sparkles size={24} /><div><h1>Góc sáng tạo</h1><p>Chọn mẫu và tạo món quà mang dấu ấn của bạn.</p></div></div>
-
-        <section aria-labelledby="actions-heading" className="quick-section">
-          <h2 id="actions-heading">Thao tác nhanh</h2>
-          <div className="quick-actions">
-            <button className="button primary" type="button" onClick={() => setEditing(templates[0])}><Gift size={18} /> Bắt đầu</button>
-            <button className="button outline" type="button" onClick={() => openGallery('all')}><Compass size={19} /> Khám phá</button>
-            <button className="button mint" type="button" onClick={() => setEditing(templates[0])}><Plus size={20} /> Tạo quà</button>
-            <button className="button cream" type="button" onClick={() => openGallery('favorites')}><Heart size={18} /> Yêu thích</button>
-            <a className="button quiet" href="#tuy-chon">Tùy chọn <ChevronDown size={18} /></a>
-          </div>
-        </section>
-
-        <div className="dashboard-grid">
-          <section aria-labelledby="search-title"><h2 id="search-title">Tìm mẫu quà</h2>
-            <form className="search" onSubmit={(event) => { event.preventDefault(); document.getElementById('thu-vien')?.scrollIntoView(); }}>
-              <Search size={20} /><input aria-labelledby="search-title" value={filter} onChange={(event) => { setFilter(event.target.value); setGallery('all'); }} placeholder="Nhập tên mẫu…" /><button type="submit" aria-label="Xem kết quả tìm kiếm"><ArrowRight size={18} /></button>
-            </form>
-          </section>
-          <section aria-labelledby="options-title" id="tuy-chon"><h2 id="options-title">Tùy chọn hiển thị</h2>
-            <label className="motion-option"><input type="checkbox" role="switch" checked={motion} onChange={(event) => { setMotion(event.target.checked); writePreference('motion', event.target.checked); }} /><span className="toggle-track" aria-hidden="true" /><span>Hiệu ứng chuyển động</span></label>
-          </section>
-          <section aria-labelledby="drafts-title"><h2 id="drafts-title">Dự án của tôi</h2>
-            <button className="draft-tile" onClick={() => openGallery('drafts')} type="button"><span className="folder-icon"><Folder size={34} fill="currentColor" /></span><span><strong>Bản nháp của tôi</strong><small>{draftError ? 'Chưa đọc được bản nháp' : `${drafts.length} bản nháp trên thiết bị này`}</small></span><Clock3 className="draft-clock" size={17} /></button>
-          </section>
-          <section aria-labelledby="categories-title"><h2 id="categories-title">Chọn theo dịp</h2>
-            <div className="category-row">{templates.map((template) => <button key={template.id} type="button" className={`category category-${template.id}`} onClick={() => { setGallery('all'); setFilter(template.category); document.getElementById('thu-vien')?.scrollIntoView(); }}><span aria-hidden="true">{template.id === 'galaxy' ? '✦' : template.id === 'birthday' ? '✿' : '♥'}</span>{template.category}</button>)}</div>
-          </section>
-        </div>
-
+        <div className="studio-intro">
+          <Glass className="studio-controls" optical>
+            <section aria-labelledby="actions-heading" className="quick-section">
+              <h2 id="actions-heading">Thao tác nhanh</h2>
+              <div className="quick-actions">
+                <button className="button primary" type="button" onClick={() => setEditing(templates[0])}><Gift size={18} /> Bắt đầu</button>
+                <button className="button outline" type="button" onClick={() => openGallery('all')}><Compass size={19} /> Khám phá</button>
+                <button className="button mint" type="button" onClick={() => setEditing(templates[0])}><Plus size={20} /> Tạo quà</button>
+                <button className="button cream" type="button" onClick={() => openGallery('favorites')}><Heart size={18} /> Yêu thích</button>
+                <a className="button quiet" href="#tuy-chon">Tùy chọn <ChevronDown size={18} /></a>
+              </div>
+            </section>
+            <div className="dashboard-grid">
+              <section aria-labelledby="search-title"><h2 id="search-title">Tìm mẫu quà</h2>
+                <form className="search" onSubmit={(event) => { event.preventDefault(); document.getElementById('thu-vien')?.scrollIntoView(); }}>
+                  <Search size={20} /><input aria-labelledby="search-title" value={filter} onChange={(event) => { setFilter(event.target.value); setGallery('all'); }} placeholder="Nhập tên mẫu…" /><button type="submit" aria-label="Xem kết quả tìm kiếm"><ArrowRight size={18} /></button>
+                </form>
+              </section>
+              <section aria-labelledby="options-title" id="tuy-chon"><h2 id="options-title">Tùy chọn hiển thị</h2>
+                <label className="motion-option"><input type="checkbox" role="switch" checked={motion} onChange={(event) => { setMotion(event.target.checked); writePreference('motion', event.target.checked); }} /><span className="toggle-track" aria-hidden="true" /><span>Hiệu ứng chuyển động</span></label>
+              </section>
+              <section aria-labelledby="drafts-title"><h2 id="drafts-title">Dự án của tôi</h2>
+                <button className="draft-tile" onClick={() => openGallery('drafts')} type="button"><span className="folder-icon"><Folder size={34} fill="currentColor" /></span><span><strong>Bản nháp của tôi</strong><small>{draftError ? 'Chưa đọc được bản nháp' : `${drafts.length} bản nháp trên thiết bị này`}</small></span><Clock3 className="draft-clock" size={17} /></button>
+              </section>
+              <section aria-labelledby="categories-title"><h2 id="categories-title">Chọn theo dịp</h2>
+                <div className="category-row">{templates.map((template) => <button key={template.id} type="button" className={`category category-${template.id}`} onClick={() => { setGallery('all'); setFilter(template.category); document.getElementById('thu-vien')?.scrollIntoView(); }}><span aria-hidden="true">{template.id === 'galaxy' ? '✦' : template.id === 'birthday' ? '✿' : '♥'}</span>{template.category}</button>)}</div>
+              </section>
+            </div>
+          </Glass>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-waves" aria-hidden="true"><span /><span /><span /></div>
-          <div className="hero-copy"><h2 id="hero-title">Một món quà thật xinh!</h2><p>Gửi ảnh kỷ niệm và lời chúc theo cách của riêng bạn.</p><button className="button primary" type="button" onClick={() => openGallery('all')}> Chọn mẫu quà <ArrowDown size={18} /></button></div>
+          <div className="hero-waves" aria-hidden="true"><span className="hero-orb" /></div>
+          <div className="hero-copy"><h1 id="hero-title">Một món quà thật xinh!</h1><p>Gửi ảnh kỷ niệm và lời chúc theo cách của riêng bạn.</p><button className="button primary" type="button" onClick={() => openGallery('all')}> Chọn mẫu quà <ArrowDown size={18} /></button></div>
         </section>
+        </div>
 
         <section id="thu-vien" className="library" aria-labelledby="library-title">
           <div className="library-heading"><div><h2 id="library-title"><Sparkles size={23} /> {galleryTitles[gallery]}</h2>{filter.trim() && <p>Kết quả cho “{filter.trim()}”</p>}</div>{(gallery !== 'all' || filter) && <button className="text-button" type="button" onClick={() => openGallery('all')}>Xem tất cả</button>}</div>

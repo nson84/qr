@@ -5,6 +5,7 @@ Studio và trang xem trước đã có trong [`apps/web`](../apps/web/FEATURE.md
 ## Nền ứng dụng
 
 - `apps/web/index.html` là điểm vào cho studio, danh mục và trình chỉnh sửa. `apps/web/viewer.html` mở bản xem trước cục bộ.
+- Studio tải thêm giao diện trình diễn Liquid Glass và đăng nhập mẫu theo đường dẫn. Các trang mẫu không gọi Worker.
 - `apps/worker/src/lib.rs` là điểm vào của Rust Worker. Khi có môi trường kiểm thử, xác minh điểm vào của web và trình xem cùng kết nối được tới Worker.
 
 ## Galaxy và xem trước

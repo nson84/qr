@@ -3,16 +3,17 @@
   display:grid;
   place-items:center;
   padding:1rem;
-  background:radial-gradient(ellipse at 50% 25%,#fcfff5,#d0eadc);
+  background:radial-gradient(ellipse at 15% 10%,#f6dfd2,transparent 60%),radial-gradient(ellipse at 85% 80%,#b4e5ed,transparent 60%),#cec0ef;
 }
 
 .gift-card {
   width:min(100%,540px);
   overflow:hidden;
   border-radius:28px;
-  background:var(--white);
-  border:1px solid var(--line-control);
-  box-shadow:0 8px 30px #34755d33;
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
   text-align:center;
 }
 
@@ -36,7 +37,7 @@
 
 .gift-copy p {
   margin-top:.45rem;
-  color:#37645e;
+  color:var(--muted);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -44,7 +45,7 @@
 .return-link {
   display:inline-block;
   margin-top:1.05rem;
-  color:#236d54;
+  color:#533195;
   font-size:.9rem;
   text-decoration:underline;
   text-underline-offset:3px;
