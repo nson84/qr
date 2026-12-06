@@ -36,7 +36,7 @@ function Viewer() {
   }, [draft]);
 
   return (
-    <main className="viewer" data-motion={readPreference('motion', true)}>
+    <main className="viewer cat-background" data-motion={readPreference('motion', true)}>
       <article className="gift-card">
         {template && status === 'ready' && <TemplateArt id={template.id} />}
         <div className="gift-copy">

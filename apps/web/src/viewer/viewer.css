@@ -3,7 +3,7 @@
   display:grid;
   place-items:center;
   padding:1rem;
-  background:radial-gradient(ellipse at 50% 0%,#fff,var(--background-secondary));
+  background:var(--scene-milk);
 }
 
 .gift-card {

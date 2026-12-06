@@ -38,8 +38,7 @@ export default function LoginDemo() {
   }
 
   return (
-    <main className="login-demo" onPointerMove={trackGlass}>
-      <div className="login-scene" aria-hidden="true"><i /><i /><i /></div>
+    <main className="login-demo cat-background" onPointerMove={trackGlass}>
       <nav aria-label="Điều hướng trang mẫu"><a className="button ghost" href="/showcase"><ArrowLeft size={17} /> Showcase</a></nav>
       <Glass className="login-panel" optical edgeShift={19}>
         <span className="login-brand"><Gift size={19} /> Quà Nhỏ Studio</span>

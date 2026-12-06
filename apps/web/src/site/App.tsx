@@ -1,4 +1,4 @@
-import { CrystalGift, Glass, OpticalScene, trackGlass } from '../shared/glass/Glass';
+import { CrystalGift, Glass, trackGlass } from '../shared/glass/Glass';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { ArrowDown, ArrowRight, Gift, UserRound, Bell, ChevronDown, CircleHelp, Folder, Heart, House, Image, Plus, Search, Settings, Layers3, Maximize, Minimize } from 'lucide-react';
 import { GiftEditor } from '../editor/GiftEditor';
@@ -133,8 +133,7 @@ export function App() {
   });
 
   return (
-    <div ref={studio} className="studio" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties} data-motion={motion} onPointerMove={trackGlass}>
-      <OpticalScene />
+    <div ref={studio} className="studio cat-background" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties} data-motion={motion} onPointerMove={trackGlass}>
       <header className="topbar polished-glass" id="trang-chu">
         <a className="brand" href="#trang-chu" onClick={goHome} aria-label="Quà Nhỏ Studio, trang chủ">
           <span className="brand-mark"><Gift size={30} /></span><span><strong>Quà Nhỏ Studio</strong></span>

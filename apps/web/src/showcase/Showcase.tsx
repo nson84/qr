@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, Bell, Check, Command, Heart, LoaderCircle, Plus, Search } from 'lucide-react';
 import { Glass, OpticalScene, trackGlass } from '../shared/glass/Glass';
+import { readPreference, writePreference } from '../shared/preferences';
 import './showcase.css';
 
 const controls = [
-  ['opacity', 'Độ đục', 15, 95, 46, '--glass-opacity', '%'],
-  ['blur', 'Độ mờ', 0, 20, 6, '--glass-blur', 'px'],
-  ['edgeShift', 'Lệch phản xạ mép', 0, 12, 5, null, ''],
-  ['depth', 'Độ dày', 2, 5, 3, '--glass-depth', 'px'],
-  ['glow', 'Ánh sáng viền', 0, 100, 82, '--glass-glow', '%'],
-  ['shadow', 'Bóng đổ', 0, 40, 15, '--glass-shadow', '%'],
-  ['dispersion', 'Tán sắc', 0, 65, 12, '--glass-dispersion', '%'],
-  ['speed', 'Thời lượng chuyển động', .5, 2, 1, '--glass-speed', ''],
-  ['radius', 'Bo góc', 8, 28, 20, '--glass-radius', 'px'],
+  ['opacity', 'Độ đục', 15, 95, 15, '--glass-opacity', '%'],
+  ['blur', 'Độ mờ', 0, 20, 20, '--glass-blur', 'px'],
+  ['edgeShift', 'Lệch phản xạ mép', 0, 12, 12, null, ''],
+  ['depth', 'Độ dày', 2, 5, 4, '--glass-depth', 'px'],
+  ['glow', 'Ánh sáng viền', 0, 100, 100, '--glass-glow', '%'],
+  ['shadow', 'Bóng đổ', 0, 40, 40, '--glass-shadow', '%'],
+  ['dispersion', 'Tán sắc', 0, 65, 65, '--glass-dispersion', '%'],
+  ['speed', 'Thời lượng chuyển động', .5, 2, 2, '--glass-speed', ''],
+  ['radius', 'Bo góc', 8, 28, 28, '--glass-radius', 'px'],
 ] as const;
 const samples = [
   { name:'Thiệp Galaxy', type:'Kỷ niệm', status:'Bản nháp' },
@@ -26,14 +27,39 @@ const crystals = [
   ['petrol', 'Petrol Crystal'], ['pearl', 'Warm Pearl'],
 ];
 const tabs = ['Tổng quan', 'Bản nháp', 'Yêu thích'];
+const scenes = [
+  ['cats', 'Ảnh mèo'], ['light', 'Trắng sữa'], ['ice', 'Xanh băng'],
+  ['optical', 'Môi trường quang học'], ['dark', 'Tối'], ['grid', 'Có chi tiết'],
+];
+const settingsKey = 'showcase-settings';
+const settingsVersion = 1;
+
+type Settings = {
+  values: Record<string, number>;
+  scene: string;
+  crystal: string;
+  background: string;
+};
+
+function loadSettings(): Settings {
+  const saved = readPreference<(Partial<Settings> & { version?: number }) | null>(settingsKey, null);
+  return {
+    values: Object.fromEntries(controls.map(([key, , min, max, initial]) => {
+      const value = saved?.values?.[key];
+      if (key === 'depth' && value === 2 && saved?.version === undefined) return [key, initial];
+      return [key, typeof value === 'number' && value >= min && value <= max ? value : initial];
+    })),
+    scene: scenes.find(([key]) => key === saved?.scene)?.[0] ?? 'cats',
+    crystal: crystals.find(([key]) => key === saved?.crystal)?.[0] ?? 'blue',
+    background: typeof saved?.background === 'string' && /^#[\da-f]{6}$/i.test(saved.background)
+      ? saved.background
+      : '#f7f6f0',
+  };
+}
 
 export default function Showcase() {
-  const [values, setValues] = useState<Record<string, number>>(() =>
-    Object.fromEntries(controls.map(([key, , , , initial]) => [key, initial])),
-  );
-  const [scene, setScene] = useState('optical');
-  const [crystal, setCrystal] = useState('blue');
-  const [background, setBackground] = useState('#f7f6f0');
+  const [settings, setSettings] = useState(loadSettings);
+  const { values, scene, crystal, background } = settings;
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [favorite, setFavorite] = useState(false);
@@ -60,6 +86,12 @@ export default function Showcase() {
   }, [notice]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  function updateSettings(changes: Partial<Settings>) {
+    const next = { ...settings, ...changes };
+    setSettings(next);
+    writePreference(settingsKey, { ...next, version: settingsVersion });
+  }
+
   function simulateLoading() {
     setLoading(true);
     timer.current = window.setTimeout(() => {
@@ -69,7 +101,7 @@ export default function Showcase() {
   }
 
   return (
-    <main className="glass-page showcase" data-theme={scene} style={style} onPointerMove={trackGlass}>
+    <main className={scene === 'cats' ? 'glass-page showcase cat-background' : 'glass-page showcase'} data-theme={scene} style={style} onPointerMove={trackGlass}>
       {scene === 'optical' && <OpticalScene />}
       <nav className="kit-nav" aria-label="Điều hướng showcase">
         <a className="button ghost" href="/"><ArrowLeft size={17} /> Studio</a>
@@ -83,18 +115,18 @@ export default function Showcase() {
       <div className="kit-layout">
         <Glass className="kit-settings" optical edgeShift={values.edgeShift}>
           <h2 id="vat-lieu">Vật liệu và giao diện</h2>
-          <label className="kit-range">Nền kiểm thử<select value={scene} onChange={(event) => setScene(event.target.value)}>
-            <option value="light">Trắng sữa</option><option value="ice">Xanh băng</option><option value="optical">Môi trường quang học</option><option value="dark">Tối</option><option value="grid">Có chi tiết</option>
+          <label className="kit-range">Nền kiểm thử<select value={scene} onChange={(event) => updateSettings({ scene: event.target.value })}>
+            {scenes.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select></label>
-          <label className="kit-range">Màu kính<select value={crystal} onChange={(event) => setCrystal(event.target.value)}>
+          <label className="kit-range">Màu kính<select value={crystal} onChange={(event) => updateSettings({ crystal: event.target.value })}>
             {crystals.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select></label>
-          <label className="kit-color">Màu nền <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label>
+          <label className="kit-color">Màu nền <input type="color" value={background} onChange={(event) => updateSettings({ background: event.target.value })} /></label>
           {controls.map(([key, label, min, max, , , unit]) => (
             <label className="kit-range" key={key}>
               <span>{label} <output>{values[key]}{unit}</output></span>
               <input type="range" min={min} max={max} step={key === 'speed' ? .1 : 1} value={values[key]}
-                onChange={(event) => setValues({ ...values, [key]: Number(event.target.value) })} />
+                onChange={(event) => updateSettings({ values: { ...values, [key]: Number(event.target.value) } })} />
             </label>
           ))}
         </Glass>

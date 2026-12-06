@@ -1,6 +1,5 @@
 .studio {
   position:relative;
-  isolation:isolate;
   --content-gutter:clamp(24px,3vw,48px);
   --content-top:24px;
   display:grid;
@@ -9,8 +8,7 @@
   height:100vh;
   height:100dvh;
   width:100%;
-  background:var(--studio-scene);
-  background-color:var(--background);
+  background:var(--scene-milk);
 }
 
 .topbar {

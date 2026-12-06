@@ -6,6 +6,7 @@ Studio và trang xem trước đã có trong [`apps/web`](../apps/web/FEATURE.md
 
 - `apps/web/index.html` là điểm vào cho studio, danh mục và trình chỉnh sửa. `apps/web/viewer.html` mở bản xem trước cục bộ.
 - Studio tải thêm giao diện trình diễn Glossy Crystal Studio và đăng nhập mẫu theo đường dẫn. Các trang mẫu không gọi Worker.
+- Studio, trình chỉnh sửa, Showcase, đăng nhập mẫu và trang xem quà dùng chung nền ảnh mèo. Các trường biểu mẫu dùng vật liệu kính. Showcase tự lưu tùy chọn vật liệu và có các nền thử riêng.
 - `apps/worker/src/lib.rs` là điểm vào của Rust Worker. Khi có môi trường kiểm thử, xác minh điểm vào của web và trình xem cùng kết nối được tới Worker.
 
 ## Galaxy và xem trước

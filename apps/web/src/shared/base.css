@@ -35,6 +35,39 @@ body {
   min-width:320px;
 }
 
+.cat-background {
+  isolation:isolate;
+  --scene-photo:url("/src/shared/cats-background.png");
+  --scene-wash-base:var(--scene-base,var(--scene-milk));
+}
+
+.cat-background::before,.cat-background::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.cat-background::before {
+  --scene-wash:color-mix(in srgb,var(--scene-wash-base) 54%,transparent);
+  background:
+    linear-gradient(var(--scene-wash),var(--scene-wash)),
+    var(--scene-photo) center / cover no-repeat;
+  filter:blur(32px);
+}
+
+.cat-background::after {
+  --scene-wash:color-mix(in srgb,var(--scene-wash-base) 28%,transparent);
+  inset:50% auto auto 50%;
+  width:min(100%,576px,56.25svh);
+  aspect-ratio:9 / 16;
+  translate:-50% -50%;
+  background:
+    linear-gradient(var(--scene-wash),var(--scene-wash)),
+    var(--scene-photo) center / 100% auto no-repeat;
+}
+
 button,input,textarea {
   font:inherit;
 }
